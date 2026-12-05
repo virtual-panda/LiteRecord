@@ -21,7 +21,7 @@ import { RecordFab } from '../views/RecordFab';
 import { PANEL_RADIUS, QUICK_CARD_GAP, SECTION_MARGIN } from '../components/LayoutConstants';
 
 /** 「其他」分组里「查看源码」跳转的地址 */
-const SOURCE_CODE_URL: string = 'https://asset-huawei-ag-cn.virtualpanda.work/literecord/source.zip';
+const SOURCE_CODE_URL: string = 'https://github.com/virtual-panda/LiteRecord';
 /** 日志面板最多保留的行数 */
 const MAX_LOG_LINES: number = 30;
 
