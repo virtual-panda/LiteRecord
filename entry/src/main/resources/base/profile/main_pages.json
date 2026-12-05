@@ -1,0 +1,7 @@
+{
+  "src": [
+    "ui/pages/Index",
+    "ui/pages/Onboarding",
+    "ui/pages/TouchGuide"
+  ]
+}

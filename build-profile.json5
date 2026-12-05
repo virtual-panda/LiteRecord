@@ -1,0 +1,47 @@
+{
+  "app": {
+    // 签名配置已经全部迁移到了全新的sign-config.json体系，这是华为官方在hvigor最新版里新增的签名分离功能
+    "signingConfigs": [],
+    "products": [
+      {
+        "name": "default",
+        // hvigor 只按这个字段找签名材料（见 sign-util.js 的 getSigningConfig）
+        // 不会按 name 同名自动匹配 app.signingConfigs。缺了它，哪怕 signingConfigs
+        // 里材料齐全，也会报 `No signingConfig found for product default`。
+        "signingConfig": "default",
+        "targetSdkVersion": "26.0.0",
+        "compatibleSdkVersion": "26.0.0",
+        "compileSdkVersion": "26.0.0",
+        "runtimeOS": "OpenHarmony",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": true
+          }
+        }
+      }
+    ],
+    "buildModeSet": [
+      {
+        "name": "debug",
+      },
+      {
+        "name": "release"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Android 4.0 · Holo UI — H5 Demo</title>
+<style>
+/* ============================================================
+   Android 4.0 Ice Cream Sandwich — Holo Dark Theme
+   纯 HTML / CSS / JS 复刻，无任何第三方依赖
+   ============================================================ */
+
+*,*::before,*::after{ margin:0; padding:0; box-sizing:border-box; }
+
+:root{
+  --blue:#33b5e5;
+  --blue-d:#0099cc;
+  --blue-b:#00ddff;
+  --green:#99cc00;
+  --green-d:#669900;
+  --orange:#ffbb33;
+  --red:#ff4444;
+  --purple:#aa66cc;
+
+  --txt:#ffffff;
+  --txt-dim:#8a8a8a;
+  --txt-faint:#5c5c5c;
+
+  --ab-h:48px;
+  --sb-h:24px;
+  --nav-h:48px;
+}
+
+html,body{ height:100%; }
+
+body{
+  background:#0a0b0d;
+  background-image:
+    radial-gradient(ellipse 70% 55% at 50% -12%, #1d2429 0%, transparent 62%),
+    radial-gradient(ellipse 90% 60% at 50% 120%, #14181c 0%, transparent 60%);
+  color:#fff;
+  font-family:"Roboto","Noto Sans","Segoe UI",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  display:flex; align-items:center; justify-content:center;
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;
+  user-select:none;
+}
+
+button{
+  font:inherit; color:inherit; background:none; border:0; padding:0;
+  cursor:pointer; -webkit-tap-highlight-color:transparent;
+}
+
+/* ============ 舞台 & 设备外壳 ============ */
+
+.stage{
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:18px; padding:18px;
+}
+
+.device{
+  position:relative;
+  width:380px;
+  padding:16px 10px 12px;
+  border-radius:30px;
+  background:linear-gradient(158deg,#3a3d40 0%,#1a1c1e 26%,#0c0d0e 62%,#000 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.10),
+    inset 0 1px 1px rgba(255,255,255,.16),
+    inset 0 -1px 1px rgba(0,0,0,.9),
+    0 2px 4px rgba(0,0,0,.6),
+    0 44px 70px -22px rgba(0,0,0,.95),
+    0 0 130px rgba(51,181,229,.075);
+}
+
+/* 听筒 */
+.device::before{
+  content:"";
+  position:absolute; top:6px; left:50%; transform:translateX(-50%);
+  width:52px; height:4px; border-radius:2px;
+  background:#000;
+  box-shadow:inset 0 1px 1px rgba(0,0,0,1), 0 1px 0 rgba(255,255,255,.09);
+}
+
+/* 前置摄像头 */
+.device::after{
+  content:"";
+  position:absolute; top:5px; right:26px;
+  width:5px; height:5px; border-radius:50%;
+  background:radial-gradient(circle at 35% 35%, #2b3a44, #05080a 70%);
+  box-shadow:inset 0 0 1px rgba(120,200,255,.35);
+}
+
+.shell{
+  position:relative;
+  width:360px; height:640px;
+  border-radius:17px;
+  overflow:hidden;
+  background:#000;
+  display:flex; flex-direction:column;
+  box-shadow:0 0 0 1px #000, inset 0 0 0 1px rgba(255,255,255,.03);
+}
+
+/* 屏幕玻璃反光 */
+.shell::after{
+  content:"";
+  position:absolute; inset:0; z-index:999; pointer-events:none;
+  background:linear-gradient(152deg, rgba(255,255,255,.055) 0%, rgba(255,255,255,.015) 22%, transparent 46%);
+  border-radius:17px;
+}
+
+/* ============ 状态栏 ============ */
+
+.statusbar{
+  position:relative; z-index:80;
+  flex:0 0 var(--sb-h); height:var(--sb-h);
+  background:#000;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 7px 0 6px;
+  font-size:11px; letter-spacing:.1px; color:#e6e6e6;
+}
+.sb-left,.sb-right{ display:flex; align-items:center; gap:5px; }
+.sb-ic{ width:13px; height:13px; display:block; color:#e6e6e6; }
+.sb-right .sb-ic:first-child{ width:14px; height:14px; }
+#sb-clock{ font-variant-numeric:tabular-nums; }
+
+/* ============ 屏幕栈 ============ */
+
+.screen-host{
+  position:relative; flex:1 1 auto; min-height:0;
+  overflow:hidden;
+  background:#000;
+}
+
+.screen{
+  position:absolute; inset:0;
+  display:flex; flex-direction:column;
+  background:#000;
+  transform:translate3d(100%,0,0);
+  transition:transform .30s cubic-bezier(.19,.85,.32,1);
+  will-change:transform;
+  pointer-events:none;
+  z-index:1;
+}
+.screen.is-active{ transform:translate3d(0,0,0); pointer-events:auto; z-index:3; }
+.screen.is-below{ transform:translate3d(-26%,0,0); }
+.screen.is-below::after{
+  content:""; position:absolute; inset:0; z-index:99;
+  background:rgba(0,0,0,.45); pointer-events:none;
+}
+
+.screen-body{
+  flex:1 1 auto; min-height:0;
+  overflow-y:auto; overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;
+  padding-bottom:14px;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(51,181,229,.5) transparent;
+}
+.screen-body::-webkit-scrollbar{ width:5px; }
+.screen-body::-webkit-scrollbar-track{ background:transparent; }
+.screen-body::-webkit-scrollbar-thumb{ background:rgba(51,181,229,.45); border-radius:3px; }
+
+/* ============ ActionBar ============ */
+
+.actionbar{
+  position:relative; z-index:20;
+  flex:0 0 var(--ab-h); height:var(--ab-h);
+  display:flex; align-items:center;
+  padding:0 3px 0 2px;
+  background:
+    linear-gradient(180deg,
+      #404040 0%,
+      #303030 2%,
+      #252525 18%,
+      #1e1e1e 52%,
+      #171717 88%,
+      #131313 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10);
+  border-bottom:1px solid #000;
+}
+
+.ab-btn{
+  position:relative;
+  height:100%; min-width:44px;
+  display:flex; align-items:center; justify-content:center;
+  color:#d8d8d8;
+  transition:background .12s;
+}
+.ab-btn:active{ background:rgba(51,181,229,.35); }
+.ab-nav{ width:46px; color:#d0d0d0; }
+.ab-ic{ width:22px; height:22px; display:block; }
+
+.ab-title{
+  flex:1 1 auto; min-width:0;
+  margin-left:6px;
+  font-size:17px; font-weight:500; letter-spacing:.2px;
+  color:#fff;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  text-shadow:0 1px 1px rgba(0,0,0,.7);
+}
+
+.ab-overflow{ width:42px; }
+.overflow-dots{
+  position:relative; display:block;
+  width:4px; height:4px; border-radius:50%;
+  background:#cfcfcf;
+  box-shadow:0 -6px 0 #cfcfcf, 0 6px 0 #cfcfcf;
+}
+
+/* ============ 分组 / 列表 ============ */
+
+.group-head{
+  position:relative;
+  height:30px; line-height:30px;
+  padding:0 12px;
+  font-size:12.5px; font-weight:600; letter-spacing:.35px;
+  color:var(--blue);
+  background:#191919;
+  border-top:1px solid #000;
+  border-bottom:1px solid #000;
+  text-transform:uppercase;
+}
+
+.row{
+  position:relative;
+  display:flex; align-items:center; gap:13px;
+  min-height:48px;
+  padding:10px 12px;
+  background:#000;
+  transition:background .1s;
+  cursor:pointer;
+}
+.row + .row::before{
+  content:""; position:absolute; left:0; right:0; top:0; height:1px;
+  background:linear-gradient(90deg,
+    rgba(0,0,0,0) 0%,
+    rgba(74,74,74,.85) 18%,
+    rgba(96,96,96,.95) 50%,
+    rgba(74,74,74,.85) 82%,
+    rgba(0,0,0,0) 100%);
+  pointer-events:none;
+}
+.row:active{ background:rgba(51,181,229,.40); }
+
+.row-ic{
+  flex:0 0 22px; width:22px; height:22px;
+  color:#9a9a9a;
+  display:block;
+}
+.row:active .row-ic{ color:#fff; }
+
+.row-main{ flex:1 1 auto; min-width:0; }
+.row-title{
+  font-size:15px; line-height:1.25; color:#fff;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.row-sub{
+  margin-top:2px;
+  font-size:12.5px; line-height:1.25; color:var(--txt-dim);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.row-value{
+  font-size:14px; color:var(--txt-dim); white-space:nowrap;
+  padding-left:6px;
+}
+
+.chev{
+  flex:0 0 7px; width:7px; height:7px;
+  border-right:2px solid #6a6a6a;
+  border-top:2px solid #6a6a6a;
+  transform:rotate(45deg);
+  margin-right:3px;
+}
+
+/* 块状行（带滑块） */
+.row-block{ display:block; padding:12px 12px 4px; cursor:default; }
+.row-block:active{ background:#000; }
+.block-head{ display:flex; align-items:center; gap:13px; margin-bottom:2px; }
+
+/* ============ 控件：Switch ============ */
+
+.switch{
+  position:relative; flex:0 0 54px;
+  width:54px; height:32px;
+  cursor:pointer;
+}
+.sw-track{
+  position:absolute; left:0; right:0; top:50%;
+  height:12px; margin-top:-6px;
+  background:#333;
+  border-radius:1px;
+  box-shadow:
+    inset 0 1px 2px rgba(0,0,0,.9),
+    inset 0 0 0 1px rgba(255,255,255,.13);
+  overflow:hidden;
+  transition:background .18s;
+}
+.sw-track::after{
+  content:"";
+  position:absolute; top:0; bottom:0; right:0; width:60%;
+  background:linear-gradient(180deg,#3fc1ec,#1b93bd);
+  opacity:0;
+  transition:opacity .18s;
+}
+.switch.on .sw-track::after{ opacity:1; }
+
+.sw-thumb{
+  position:absolute; top:1px; left:0;
+  width:24px; height:30px;
+  border-radius:1px;
+  background:linear-gradient(180deg,#e6e6e6 0%,#c6c6c6 46%,#a2a2a2 100%);
+  box-shadow:
+    0 1px 3px rgba(0,0,0,.75),
+    inset 0 0 0 1px rgba(255,255,255,.5),
+    inset 0 -1px 1px rgba(0,0,0,.22);
+  transition:left .18s cubic-bezier(.3,.8,.3,1), background .18s;
+}
+.sw-thumb::before{
+  content:"";
+  position:absolute; left:0; right:0; top:50%; height:14px; margin-top:-7px;
+  background:repeating-linear-gradient(180deg,
+    rgba(0,0,0,.24) 0 1px, rgba(0,0,0,0) 1px 4.6px);
+}
+.switch.on .sw-thumb{
+  left:30px;
+  background:linear-gradient(180deg,#7ad9f5 0%,#3db6e0 46%,#1e91bc 100%);
+  box-shadow:
+    0 1px 3px rgba(0,0,0,.6),
+    inset 0 0 0 1px rgba(255,255,255,.34),
+    inset 0 -1px 1px rgba(0,0,0,.25);
+}
+.switch.on .sw-thumb::before{
+  background:repeating-linear-gradient(180deg,
+    rgba(255,255,255,.4) 0 1px, rgba(255,255,255,0) 1px 4.6px);
+}
+
+/* ============ 控件：SeekBar ============ */
+
+.seekbar{
+  --p:.5;
+  position:relative;
+  height:36px;
+  margin:0 2px;
+  cursor:pointer;
+  touch-action:none;
+}
+.sb-track{
+  position:absolute; left:11px; right:11px; top:50%;
+  height:4px; margin-top:-2px;
+  background:#2b2b2b;
+  box-shadow:inset 0 1px 1px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.07);
+  border-radius:1px;
+}
+.sb-fill{
+  height:100%;
+  width:calc(var(--p) * 100%);
+  background:linear-gradient(180deg,#5ecbf0,#2899c4);
+  box-shadow:0 0 7px rgba(51,181,229,.55);
+}
+.sb-thumb{
+  position:absolute; top:50%;
+  left:calc(11px + (100% - 22px) * var(--p));
+  width:20px; height:20px; margin:-10px 0 0 -10px;
+  border-radius:50%;
+  background:radial-gradient(circle at 38% 32%, #a9e9ff 0%, #4bc1e8 38%, #2ba3cd 62%, #14708f 100%);
+  box-shadow:0 1px 4px rgba(0,0,0,.85), inset 0 0 0 1px rgba(255,255,255,.22);
+}
+
+/* ============ 控件：Button ============ */
+
+.btn{
+  position:relative;
+  display:inline-flex; align-items:center; justify-content:center;
+  height:42px; min-width:92px; padding:0 16px;
+  font-size:14.5px; font-weight:500; letter-spacing:.1px;
+  color:#fff;
+  background:linear-gradient(180deg,#414141 0%,#333 48%,#292929 100%);
+  border:1px solid #5f5f5f;
+  border-radius:2px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.13), 0 1px 2px rgba(0,0,0,.55);
+  transition:background .08s, border-color .08s;
+}
+.btn:active{
+  background:linear-gradient(180deg,#4fc6ec 0%,#33b5e5 55%,#1f9bc9 100%);
+  border-color:#8ce0ff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3);
+}
+.btn[disabled]{
+  color:#5e5e5e; border-color:#3a3a3a;
+  background:linear-gradient(180deg,#262626,#1c1c1c);
+  box-shadow:none;
+  cursor:default;
+}
+
+/* ============ 控件：CheckBox / Radio ============ */
+
+.check-row{
+  display:flex; align-items:center; gap:12px;
+  padding:11px 12px; min-height:46px;
+  cursor:pointer; position:relative;
+  background:#000;
+}
+.check-row:active{ background:rgba(51,181,229,.30); }
+.check-label{ font-size:14.5px; color:#fff; }
+
+.cbx,.rdo{
+  position:relative; flex:0 0 21px;
+  width:21px; height:21px;
+  border:1.5px solid #5e5e5e;
+  background:linear-gradient(180deg,#1a1a1a,#0d0d0d);
+}
+.cbx{ border-radius:2px; }
+.rdo{ border-radius:50%; }
+
+.cbx.on{
+  border-color:#5cc9ee;
+  background:linear-gradient(180deg,#4cc3ea,#2b9fc9);
+  box-shadow:0 0 8px rgba(51,181,229,.4);
+}
+.cbx.on::after{
+  content:"";
+  position:absolute; left:6px; top:2px;
+  width:5px; height:10px;
+  border-right:2.5px solid #fff;
+  border-bottom:2.5px solid #fff;
+  transform:rotate(40deg);
+}
+.rdo.on{ border-color:#5cc9ee; }
+.rdo.on::after{
+  content:"";
+  position:absolute; left:50%; top:50%;
+  width:11px; height:11px; margin:-5.5px 0 0 -5.5px;
+  border-radius:50%;
+  background:radial-gradient(circle at 38% 32%, #9ce6ff, #33b5e5 60%, #1c86ad);
+  box-shadow:0 0 6px rgba(51,181,229,.5);
+}
+
+/* ============ 控件：输入框 / 下拉 ============ */
+
+.field{
+  display:block; width:100%;
+  height:44px; padding:0 2px;
+  background:transparent; color:#fff;
+  font:inherit; font-size:15px;
+  border:0; border-bottom:2px solid #3d3d3d;
+  outline:none; border-radius:0;
+  caret-color:var(--blue);
+}
+.field::placeholder{ color:#5a5a5a; }
+.field:focus{ border-bottom-color:var(--blue); box-shadow:0 1px 6px -2px rgba(51,181,229,.7); }
+
+.spinner{
+  display:flex; align-items:center; justify-content:space-between;
+  width:100%; height:44px; padding:0 2px;
+  font-size:15px; color:#fff;
+  border-bottom:2px solid #3d3d3d;
+  cursor:pointer;
+}
+.spinner:active{ background:rgba(51,181,229,.28); border-bottom-color:var(--blue); }
+.spinner .tri{
+  width:0; height:0;
+  border-left:5px solid transparent;
+  border-right:5px solid transparent;
+  border-top:6px solid #9a9a9a;
+  margin-top:3px;
+}
+
+/* ============ 进度条 ============ */
+
+.pbar{
+  position:relative;
+  height:7px;
+  background:#242424;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.05);
+  overflow:hidden;
+  border-radius:1px;
+}
+.pbar > i{
+  display:block; height:100%;
+  background:linear-gradient(180deg,#5ecbf0,#2b9fc9);
+  box-shadow:0 0 8px rgba(51,181,229,.6);
+  transition:width .25s ease-out;
+}
+.pbar.indet > i{
+  position:absolute; top:0; bottom:0; width:38%;
+  animation:indet 1.7s cubic-bezier(.45,.05,.55,.95) infinite;
+}
+@keyframes indet{
+  0%{ left:-40%; }
+  100%{ left:102%; }
+}
+
+/* ============ 首页 ============ */
+
+.wallpaper{
+  position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 88% 55% at 50% -4%, rgba(51,181,229,.22) 0%, transparent 62%),
+    radial-gradient(ellipse 62% 44% at 88% 26%, rgba(170,102,204,.16) 0%, transparent 68%),
+    radial-gradient(ellipse 70% 45% at 6% 72%, rgba(0,153,204,.13) 0%, transparent 70%),
+    linear-gradient(168deg,#1b2631 0%,#101820 38%,#080b0f 72%,#05070a 100%);
+}
+.wallpaper::before{
+  content:"";
+  position:absolute; inset:-20%;
+  background:repeating-linear-gradient(114deg,
+    rgba(255,255,255,.035) 0 1px,
+    rgba(255,255,255,0) 1px 17px);
+  mask-image:radial-gradient(ellipse 70% 60% at 40% 30%, #000 0%, transparent 78%);
+  -webkit-mask-image:radial-gradient(ellipse 70% 60% at 40% 30%, #000 0%, transparent 78%);
+}
+.wallpaper::after{
+  content:"";
+  position:absolute; inset:0;
+  background:radial-gradient(ellipse 90% 70% at 50% 50%, transparent 30%, rgba(0,0,0,.55) 100%);
+}
+
+.home-body{
+  position:relative; z-index:2;
+  flex:1 1 auto; min-height:0;
+  display:flex; flex-direction:column;
+  padding:26px 8px 0;
+}
+
+.clock-widget{ padding-left:12px; }
+.cw-time{
+  font-size:54px; font-weight:200; line-height:1;
+  letter-spacing:-2.5px;
+  color:#fff;
+  text-shadow:0 2px 10px rgba(0,0,0,.6);
+  font-variant-numeric:tabular-nums;
+}
+.cw-date{
+  margin-top:7px;
+  font-size:12.5px; font-weight:400; letter-spacing:.3px;
+  color:rgba(255,255,255,.72);
+  text-shadow:0 1px 4px rgba(0,0,0,.8);
+}
+
+.app-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:6px 0;
+  margin-top:20px;
+}
+
+.app{
+  display:flex; flex-direction:column; align-items:center;
+  gap:7px; padding:5px 0 3px;
+  border-radius:3px;
+  transition:background .1s;
+}
+.app:active{ background:rgba(51,181,229,.32); }
+.app-ic{
+  width:44px; height:44px; display:block;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.55));
+}
+.app-name{
+  font-size:11px; font-weight:400; line-height:1;
+  color:#fff; white-space:nowrap;
+  text-shadow:0 1px 3px rgba(0,0,0,.95), 0 0 6px rgba(0,0,0,.6);
+}
+
+.page-dots{
+  position:relative; z-index:2;
+  display:flex; justify-content:center; gap:7px;
+  padding:6px 0 8px;
+}
+.page-dots i{
+  width:5px; height:5px; border-radius:50%;
+  background:rgba(255,255,255,.28);
+}
+.page-dots i.on{ background:rgba(255,255,255,.92); box-shadow:0 0 5px rgba(255,255,255,.55); }
+
+.dock{
+  position:relative; z-index:2;
+  flex:0 0 auto;
+  display:grid; grid-template-columns:repeat(4,1fr);
+  align-items:center;
+  height:82px;
+  padding-bottom:6px;
+  background:linear-gradient(180deg, rgba(0,0,0,.10) 0%, rgba(0,0,0,.48) 100%);
+  border-top:1px solid rgba(255,255,255,.13);
+}
+.dock .app{ gap:0; padding:4px 0; }
+.dock .app-ic{ width:44px; height:44px; }
+
+/* ============ 最近任务 ============ */
+
+.recents-head{
+  padding:16px 14px 10px;
+  font-size:15px; font-weight:500; color:#c8c8c8;
+  border-bottom:1px solid #1e1e1e;
+}
+.recents-list{ padding:10px 10px 0; display:flex; flex-direction:column; gap:9px; }
+.recent{
+  position:relative;
+  display:flex; align-items:center; gap:12px;
+  padding:13px 14px;
+  background:linear-gradient(180deg,#1c1c1c,#141414);
+  border:1px solid #333;
+  border-radius:2px;
+  text-align:left;
+  transition:background .1s, border-color .1s;
+}
+.recent:active{ background:rgba(51,181,229,.35); border-color:#33b5e5; }
+.recent-ic{ width:34px; height:34px; flex:0 0 34px; }
+.recent-name{ font-size:14.5px; color:#fff; }
+.recent-sub{ font-size:11.5px; color:#7a7a7a; margin-top:2px; }
+
+/* ============ 弹窗 / 菜单 / Toast ============ */
+
+.scrim{
+  position:absolute; inset:0; z-index:200;
+  display:flex; align-items:center; justify-content:center;
+  background:rgba(0,0,0,0);
+  transition:background .18s;
+  padding:16px;
+}
+.scrim.show{ background:rgba(0,0,0,.62); }
+
+.dialog{
+  width:100%; max-width:296px;
+  background:#1c1c1c;
+  border:1px solid #4c4c4c;
+  box-shadow:0 0 0 1px #000, 0 14px 34px rgba(0,0,0,.9);
+  border-radius:2px;
+  overflow:hidden;
+  transform:scale(.94);
+  opacity:0;
+  transition:transform .16s cubic-bezier(.2,.9,.3,1.2), opacity .16s;
+}
+.scrim.show .dialog{ transform:scale(1); opacity:1; }
+
+.dialog-title{
+  padding:15px 20px 12px;
+  font-size:19px; font-weight:400; color:#fff;
+  border-bottom:2px solid var(--blue);
+}
+.dialog-body{
+  padding:16px 20px 18px;
+  font-size:13.5px; line-height:1.55; color:#c4c4c4;
+}
+.dialog-actions{
+  display:flex; justify-content:flex-end; gap:2px;
+  padding:4px 8px 10px;
+}
+.dialog-actions button{
+  padding:9px 13px;
+  font-size:14px; font-weight:500;
+  color:var(--blue);
+  border-radius:2px;
+  transition:background .1s;
+}
+.dialog-actions button:active{ background:rgba(51,181,229,.28); }
+
+.popup{
+  position:absolute; top:calc(var(--ab-h) - 3px); right:3px;
+  z-index:210;
+  min-width:190px;
+  padding:5px 0;
+  background:#1e1e1e;
+  border:1px solid #4c4c4c;
+  box-shadow:0 0 0 1px #000, 0 10px 26px rgba(0,0,0,.85);
+  opacity:0; transform:translateY(-6px) scale(.98);
+  transform-origin:top right;
+  transition:opacity .13s, transform .13s;
+  pointer-events:none;
+}
+.popup.show{ opacity:1; transform:none; pointer-events:auto; }
+.popup button{
+  display:block; width:100%;
+  padding:11px 17px;
+  font-size:14px; text-align:left; color:#e4e4e4;
+  transition:background .1s;
+}
+.popup button:active{ background:rgba(51,181,229,.42); }
+
+.toast{
+  position:absolute; left:50%; bottom:56px;
+  transform:translate(-50%,10px);
+  z-index:260;
+  max-width:280px;
+  padding:10px 17px;
+  background:rgba(34,34,34,.96);
+  border-radius:4px;
+  box-shadow:0 2px 14px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.10);
+  font-size:13px; line-height:1.45; color:#f0f0f0;
+  text-align:center;
+  opacity:0; pointer-events:none;
+  transition:opacity .2s, transform .2s;
+}
+.toast.show{ opacity:1; transform:translate(-50%,0); }
+
+/* ============ 导航栏 ============ */
+
+.navbar{
+  position:relative; z-index:90;
+  flex:0 0 var(--nav-h); height:var(--nav-h);
+  display:flex; align-items:stretch; justify-content:space-around;
+  background:#000;
+  border-top:1px solid #1c1c1c;
+}
+.navbtn{
+  flex:1 1 0;
+  display:flex; align-items:center; justify-content:center;
+  color:#7d7d7d;
+  transition:color .1s, background .1s;
+}
+.navbtn:active{ color:#fff; background:rgba(255,255,255,.10); }
+.navbtn svg{ width:26px; height:26px; display:block; }
+
+/* ============ Holo Lab 页面 ============ */
+
+.pad{ padding:14px 14px 6px; }
+.pad-row{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:14px; }
+.pad-col{ display:flex; flex-direction:column; gap:14px; }
+.hint-text{ font-size:12px; color:#6e6e6e; line-height:1.5; margin:2px 0 14px; }
+.demo-block{ padding:0 14px 16px; }
+.demo-block .pbar{ margin-top:4px; }
+
+/* ============ 舞台说明 ============ */
+
+.caption{
+  display:flex; flex-direction:column; align-items:center; gap:5px;
+  margin-top:2px;
+}
+.caption strong{
+  font-size:11.5px; font-weight:500; letter-spacing:1.6px;
+  color:rgba(255,255,255,.42); text-transform:uppercase;
+}
+.caption span{
+  font-size:11.5px; color:rgba(255,255,255,.24); letter-spacing:.4px;
+}
+
+/* ============ 适配 ============ */
+
+/* 窗口过矮时整体等比缩放（transform 比 zoom 稳定） */
+@media (min-width:461px) and (max-height:790px){
+  .device{ transform:scale(.90); margin:-33px 0; }
+}
+@media (min-width:461px) and (max-height:710px){
+  .device{ transform:scale(.80); margin:-67px 0; }
+  .caption span{ display:none; }
+}
+@media (min-width:461px) and (max-height:620px){
+  .device{ transform:scale(.68); margin:-107px 0; }
+  .caption{ display:none; }
+}
+
+/* 手机竖屏：脱掉外壳，界面铺满整屏 */
+@media (max-width:460px){
+  .stage{ padding:0; gap:0; width:100%; height:100%; }
+  .device{
+    width:100%; height:100vh; height:100dvh;
+    padding:0; border-radius:0;
+    background:#000; box-shadow:none;
+  }
+  .device::before, .device::after{ display:none; }
+  .shell{
+    width:100%; height:100%;
+    border-radius:0; box-shadow:none;
+  }
+  .shell::after{ display:none; }
+  .caption{ display:none; }
+}
+</style>
+</head>
+<body>
+<div class="stage">
+
+  <div class="device">
+    <div class="shell">
+
+      <!-- ================= 状态栏 ================= -->
+      <div class="statusbar">
+        <div class="sb-left">
+          <svg class="sb-ic" viewBox="0 0 14 14"><use href="#i-bell"/></svg>
+        </div>
+        <div class="sb-right">
+          <svg class="sb-ic" viewBox="0 0 14 14"><use href="#i-wifi-s"/></svg>
+          <svg class="sb-ic" viewBox="0 0 14 14"><use href="#i-signal-s"/></svg>
+          <svg class="sb-ic" viewBox="0 0 16 10"><use href="#i-battery-s"/></svg>
+          <span id="sb-clock">9:41</span>
+        </div>
+      </div>
+
+      <!-- ================= 屏幕栈 ================= -->
+      <div class="screen-host">
+
+        <!-- ---------- 桌面 ---------- -->
+        <section class="screen is-active" data-screen="home">
+          <div class="wallpaper"></div>
+
+          <div class="home-body">
+            <div class="clock-widget">
+              <div class="cw-time" id="hw-time">9:41</div>
+              <div class="cw-date" id="hw-date">Thursday, November 27</div>
+            </div>
+
+            <div class="app-grid">
+              <button class="app" data-app="" data-label="Camera">
+                <svg class="app-ic" viewBox="0 0 48 48"><use href="#i-camera"/></svg>
+                <span class="app-name">Camera</span>
+              </button>
+              <button class="app" data-app="" data-label="Gallery">
+                <svg class="app-ic" viewBox="0 0 48 48"><use href="#i-gallery"/></svg>
+                <span class="app-name">Gallery</span>
+              </button>
+              <button class="app" data-app="" data-label="Play Store">
+                <svg class="app-ic" viewBox="0 0 48 48"><use href="#i-play"/></svg>
+                <span class="app-name">Play Store</span>
+              </button>
+              <button class="app" data-app="" data-label="Maps">
+                <svg class="app-ic" viewBox="0 0 48 48"><use href="#i-maps"/></svg>
+                <span class="app-name">Maps</span>
+              </button>
+
+              <button class="app" data-app="" data-label="Calculator">
+                <svg class="app-ic" viewBox="0 0 48 48"><use href="#i-calc"/></svg>
+                <span class="app-name">Calculator</span>
+              </button>
+              <button class="app" data-app="" data-label="Calendar">
+                <svg class="app-ic" viewBox="0 0 48 48"><use href="#i-calendar"/></svg>
+                <span class="app-name">Calendar</span>
+              </button>
+              <button class="app" data-app="" data-label="Gmail">
+                <svg class="app-ic" viewBox="0 0 48 48"><use href="#i-gmail"/></svg>
+                <span class="app-name">Gmail</span>
+              </button>
+              <button class="app" data-app="settings" data-label="Settings">
+                <svg class="app-ic" viewBox="0 0 48 48"><use href="#i-gear"/></svg>
+                <span class="app-name">Settings</span>
+              </button>
+
+              <button class="app" data-app="" data-label="Music">
+                <svg class="app-ic" viewBox="0 0 48 48"><use href="#i-music"/></svg>
+                <span class="app-name">Music</span>
+              </button>
+              <button class="app" data-app="" data-label="Clock">
+                <svg class="app-ic" viewBox="0 0 48 48"><use href="#i-clock"/></svg>
+                <span class="app-name">Clock</span>
+              </button>
+              <button class="app" data-app="" data-label="Downloads">
+                <svg class="app-ic" viewBox="0 0 48 48"><use href="#i-downloads"/></svg>
+                <span class="app-name">Downloads</span>
+              </button>
+              <button class="app" data-app="" data-label="YouTube">
+                <svg class="app-ic" viewBox="0 0 48 48"><use href="#i-youtube"/></svg>
+                <span class="app-name">YouTube</span>
+              </button>
+
+              <button class="app" data-app="" data-label="Voice Search">
+                <svg class="app-ic" viewBox="0 0 48 48"><use href="#i-voice"/></svg>
+                <span class="app-name">Voice</span>
+              </button>
+              <button class="app" data-app="" data-label="News &amp; Weather">
+                <svg class="app-ic" viewBox="0 0 48 48"><use href="#i-news"/></svg>
+                <span class="app-name">News</span>
+              </button>
+              <button class="app" data-app="" data-label="Play Books">
+                <svg class="app-ic" viewBox="0 0 48 48"><use href="#i-books"/></svg>
+                <span class="app-name">Books</span>
+              </button>
+              <button class="app" data-app="" data-label="Play Movies">
+                <svg class="app-ic" viewBox="0 0 48 48"><use href="#i-movies"/></svg>
+                <span class="app-name">Movies</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="page-dots"><i class="on"></i><i></i><i></i></div>
+
+          <div class="dock">
+            <button class="app" data-app="" data-label="Phone">
+              <svg class="app-ic" viewBox="0 0 48 48"><use href="#i-phone"/></svg>
+            </button>
+            <button class="app" data-app="" data-label="People">
+              <svg class="app-ic" viewBox="0 0 48 48"><use href="#i-people"/></svg>
+            </button>
+            <button class="app" data-app="" data-label="Messaging">
+              <svg class="app-ic" viewBox="0 0 48 48"><use href="#i-messaging"/></svg>
+            </button>
+            <button class="app" data-app="" data-label="Browser">
+              <svg class="app-ic" viewBox="0 0 48 48"><use href="#i-browser"/></svg>
+            </button>
+          </div>
+        </section>
+
+        <!-- ---------- 设置 ---------- -->
+        <section class="screen" data-screen="settings">
+          <header class="actionbar">
+            <button class="ab-btn ab-nav" data-back aria-label="Back">
+              <svg class="ab-ic" viewBox="0 0 24 24"><use href="#i-arrow-back"/></svg>
+            </button>
+            <h1 class="ab-title">Settings</h1>
+            <button class="ab-btn ab-overflow" data-menu aria-label="More options">
+              <span class="overflow-dots"></span>
+            </button>
+          </header>
+
+          <div class="screen-body">
+            <div class="group-head">Wireless &amp; networks</div>
+
+            <div class="row">
+              <svg class="row-ic" viewBox="0 0 24 24"><use href="#ic-wifi"/></svg>
+              <div class="row-main">
+                <div class="row-title">Wi-Fi</div>
+                <div class="row-sub" data-wifi-sub>Connected to Holo-Net</div>
+              </div>
+              <div class="switch on" data-switch="Wi-Fi" role="switch" aria-checked="true">
+                <span class="sw-track"></span><span class="sw-thumb"></span>
+              </div>
+            </div>
+
+            <div class="row">
+              <svg class="row-ic" viewBox="0 0 24 24"><use href="#ic-bt"/></svg>
+              <div class="row-main">
+                <div class="row-title">Bluetooth</div>
+                <div class="row-sub" data-bt-sub>Off</div>
+              </div>
+              <div class="switch" data-switch="Bluetooth" role="switch" aria-checked="false">
+                <span class="sw-track"></span><span class="sw-thumb"></span>
+              </div>
+            </div>
+
+            <div class="row" data-toast="Data usage is not implemented in this demo">
+              <svg class="row-ic" viewBox="0 0 24 24"><use href="#ic-data"/></svg>
+              <div class="row-main"><div class="row-title">Data usage</div></div>
+              <span class="chev"></span>
+            </div>
+
+            <div class="row" data-toast="More networks — not implemented">
+              <svg class="row-ic" viewBox="0 0 24 24"><use href="#ic-more"/></svg>
+              <div class="row-main"><div class="row-title">More&hellip;</div></div>
+              <span class="chev"></span>
+            </div>
+
+            <div class="group-head">Device</div>
+
+            <div class="row" data-toast="Sound settings — not implemented">
+              <svg class="row-ic" viewBox="0 0 24 24"><use href="#ic-sound"/></svg>
+              <div class="row-main"><div class="row-title">Sound</div></div>
+              <span class="chev"></span>
+            </div>
+
+            <div class="row" data-app="display">
+              <svg class="row-ic" viewBox="0 0 24 24"><use href="#ic-display"/></svg>
+              <div class="row-main"><div class="row-title">Display</div></div>
+              <span class="chev"></span>
+            </div>
+
+            <div class="row" data-toast="Storage: 12.4 GB available">
+              <svg class="row-ic" viewBox="0 0 24 24"><use href="#ic-storage"/></svg>
+              <div class="row-main"><div class="row-title">Storage</div></div>
+              <span class="chev"></span>
+            </div>
+
+            <div class="row" data-toast="Battery: 87% — charging via USB">
+              <svg class="row-ic" viewBox="0 0 24 24"><use href="#ic-battery"/></svg>
+              <div class="row-main"><div class="row-title">Battery</div></div>
+              <span class="chev"></span>
+            </div>
+
+            <div class="row" data-toast="Apps — not implemented">
+              <svg class="row-ic" viewBox="0 0 24 24"><use href="#ic-apps"/></svg>
+              <div class="row-main"><div class="row-title">Apps</div></div>
+              <span class="chev"></span>
+            </div>
+
+            <div class="group-head">Personal</div>
+
+            <div class="row" data-dialog="location">
+              <svg class="row-ic" viewBox="0 0 24 24"><use href="#ic-location"/></svg>
+              <div class="row-main">
+                <div class="row-title">Location services</div>
+                <div class="row-sub">GPS &amp; Google location</div>
+              </div>
+              <span class="chev"></span>
+            </div>
+
+            <div class="row" data-toast="Security — not implemented">
+              <svg class="row-ic" viewBox="0 0 24 24"><use href="#ic-security"/></svg>
+              <div class="row-main"><div class="row-title">Security</div></div>
+              <span class="chev"></span>
+            </div>
+
+            <div class="row" data-toast="Language: English (United States)">
+              <svg class="row-ic" viewBox="0 0 24 24"><use href="#ic-language"/></svg>
+              <div class="row-main"><div class="row-title">Language &amp; input</div></div>
+              <span class="chev"></span>
+            </div>
+
+            <div class="row" data-toast="Backup &amp; reset — not implemented">
+              <svg class="row-ic" viewBox="0 0 24 24"><use href="#ic-backup"/></svg>
+              <div class="row-main"><div class="row-title">Backup &amp; reset</div></div>
+              <span class="chev"></span>
+            </div>
+
+            <div class="group-head">Accounts</div>
+
+            <div class="row" data-toast="Add account — not implemented">
+              <svg class="row-ic" viewBox="0 0 24 24"><use href="#ic-account"/></svg>
+              <div class="row-main"><div class="row-title">Add account</div></div>
+              <span class="chev"></span>
+            </div>
+
+            <div class="row" data-app="lab">
+              <svg class="row-ic" viewBox="0 0 24 24"><use href="#ic-lab"/></svg>
+              <div class="row-main">
+                <div class="row-title">Holo UI Lab</div>
+                <div class="row-sub">Widgets &amp; components</div>
+              </div>
+              <span class="chev"></span>
+            </div>
+
+            <div class="group-head">About</div>
+
+            <div class="row" data-toast="Android 4.0.4 &middot; Build IMM76D">
+              <svg class="row-ic" viewBox="0 0 24 24"><use href="#ic-info"/></svg>
+              <div class="row-main">
+                <div class="row-title">About phone</div>
+                <div class="row-sub">Android 4.0.4</div>
+              </div>
+              <span class="chev"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ---------- 显示设置 ---------- -->
+        <section class="screen" data-screen="display">
+          <header class="actionbar">
+            <button class="ab-btn ab-nav" data-back aria-label="Back">
+              <svg class="ab-ic" viewBox="0 0 24 24"><use href="#i-arrow-back"/></svg>
+            </button>
+            <h1 class="ab-title">Display</h1>
+            <button class="ab-btn ab-overflow" data-menu aria-label="More options">
+              <span class="overflow-dots"></span>
+            </button>
+          </header>
+
+          <div class="screen-body">
+            <div class="group-head">Brightness</div>
+
+            <div class="row row-block">
+              <div class="block-head">
+                <svg class="row-ic" viewBox="0 0 24 24"><use href="#ic-brightness"/></svg>
+                <span class="row-title">Brightness</span>
+              </div>
+              <div class="seekbar" data-seek="brightness" style="--p:.72">
+                <div class="sb-track"><div class="sb-fill"></div></div>
+                <div class="sb-thumb"></div>
+              </div>
+            </div>
+
+            <div class="row row-block">
+              <div class="block-head">
+                <svg class="row-ic" viewBox="0 0 24 24"><use href="#ic-sound"/></svg>
+                <span class="row-title">Volume</span>
+              </div>
+              <div class="seekbar" data-seek="volume" style="--p:.45">
+                <div class="sb-track"><div class="sb-fill"></div></div>
+                <div class="sb-thumb"></div>
+              </div>
+            </div>
+
+            <div class="group-head">Screen</div>
+
+            <div class="row" data-toast="Wallpaper picker — not implemented">
+              <svg class="row-ic" viewBox="0 0 24 24"><use href="#ic-gallery-s"/></svg>
+              <div class="row-main"><div class="row-title">Wallpaper</div></div>
+              <span class="chev"></span>
+            </div>
+
+            <div class="row" data-check>
+              <svg class="row-ic" viewBox="0 0 24 24"><use href="#ic-rotate"/></svg>
+              <div class="row-main"><div class="row-title">Auto-rotate screen</div></div>
+              <div class="cbx on"></div>
+            </div>
+
+            <div class="row" data-spinner="sleep">
+              <svg class="row-ic" viewBox="0 0 24 24"><use href="#ic-clock"/></svg>
+              <div class="row-main"><div class="row-title">Sleep</div></div>
+              <span class="row-value" data-val="sleep">1 minute</span>
+              <span class="chev"></span>
+            </div>
+
+            <div class="row" data-dialog="fontsize">
+              <svg class="row-ic" viewBox="0 0 24 24"><use href="#ic-font"/></svg>
+              <div class="row-main"><div class="row-title">Font size</div></div>
+              <span class="row-value" data-val="fontsize">Normal</span>
+              <span class="chev"></span>
+            </div>
+
+            <div class="row" data-check>
+              <svg class="row-ic" viewBox="0 0 24 24"><use href="#ic-bell-s"/></svg>
+              <div class="row-main"><div class="row-title">Pulse notification light</div></div>
+              <div class="cbx"></div>
+            </div>
+
+            <div class="group-head">Demo</div>
+
+            <div class="row" data-app="lab">
+              <svg class="row-ic" viewBox="0 0 24 24"><use href="#ic-lab"/></svg>
+              <div class="row-main">
+                <div class="row-title">Open widget gallery</div>
+                <div class="row-sub">Buttons, toggles, inputs</div>
+              </div>
+              <span class="chev"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ---------- Holo Lab ---------- -->
+        <section class="screen" data-screen="lab">
+          <header class="actionbar">
+            <button class="ab-btn ab-nav" data-back aria-label="Back">
+              <svg class="ab-ic" viewBox="0 0 24 24"><use href="#i-arrow-back"/></svg>
+            </button>
+            <h1 class="ab-title">Holo UI Lab</h1>
+            <button class="ab-btn ab-overflow" data-menu aria-label="More options">
+              <span class="overflow-dots"></span>
+            </button>
+          </header>
+
+          <div class="screen-body">
+            <div class="group-head">Buttons</div>
+            <div class="pad">
+              <div class="pad-row">
+                <button class="btn" data-toast="Button pressed">Normal</button>
+                <button class="btn" disabled>Disabled</button>
+              </div>
+              <p class="hint-text">Holo 按钮是直角 + 1px 亮边；按下时整块变为 #33B5E5 蓝。</p>
+            </div>
+
+            <div class="group-head">Toggles</div>
+            <div class="row">
+              <svg class="row-ic" viewBox="0 0 24 24"><use href="#ic-wifi"/></svg>
+              <div class="row-main"><div class="row-title">Wi-Fi</div></div>
+              <div class="switch on" data-switch="Wi-Fi"><span class="sw-track"></span><span class="sw-thumb"></span></div>
+            </div>
+            <div class="row">
+              <svg class="row-ic" viewBox="0 0 24 24"><use href="#ic-bt"/></svg>
+              <div class="row-main"><div class="row-title">Bluetooth</div></div>
+              <div class="switch" data-switch="Bluetooth"><span class="sw-track"></span><span class="sw-thumb"></span></div>
+            </div>
+
+            <div class="group-head">Checkboxes</div>
+            <div class="check-row" data-check>
+              <div class="cbx on"></div>
+              <span class="check-label">Backup my data</span>
+            </div>
+            <div class="check-row" data-check>
+              <div class="cbx"></div>
+              <span class="check-label">Automatic restore</span>
+            </div>
+
+            <div class="group-head">Radio buttons</div>
+            <div class="check-row" data-radio="r1">
+              <div class="rdo on"></div>
+              <span class="check-label">Use only 2G networks</span>
+            </div>
+            <div class="check-row" data-radio="r2">
+              <div class="rdo"></div>
+              <span class="check-label">Use only 3G networks</span>
+            </div>
+
+            <div class="group-head">Text field</div>
+            <div class="pad">
+              <input class="field" type="text" placeholder="Type something&hellip;" value="Holo">
+              <p class="hint-text">聚焦时底部出现 2px 的蓝色下划线。</p>
+            </div>
+
+            <div class="group-head">Spinner</div>
+            <div class="pad">
+              <div class="spinner" data-spinner="demo">
+                <span data-val="demo">Ice Cream Sandwich</span>
+                <span class="tri"></span>
+              </div>
+            </div>
+
+            <div class="group-head">Progress</div>
+            <div class="demo-block">
+              <div class="pbar" style="margin-bottom:14px"><i style="width:68%"></i></div>
+              <div class="pbar indet"><i></i></div>
+            </div>
+
+            <div class="group-head">Dialogs &amp; Toast</div>
+            <div class="pad">
+              <div class="pad-row">
+                <button class="btn" data-dialog="alert">Alert</button>
+                <button class="btn" data-toast="This is a Holo toast">Toast</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ---------- 最近任务 ---------- -->
+        <section class="screen" data-screen="recents">
+          <div class="recents-head">Recent apps</div>
+          <div class="recents-list">
+            <button class="recent" data-app="settings">
+              <svg class="recent-ic" viewBox="0 0 48 48"><use href="#i-gear"/></svg>
+              <div>
+                <div class="recent-name">Settings</div>
+                <div class="recent-sub">com.android.settings</div>
+              </div>
+            </button>
+            <button class="recent" data-app="lab">
+              <div class="recent-ic" style="display:grid;place-items:center">
+                <svg width="34" height="34" viewBox="0 0 48 48"><use href="#i-lab-app"/></svg>
+              </div>
+              <div>
+                <div class="recent-name">Holo UI Lab</div>
+                <div class="recent-sub">dev.holo.lab</div>
+              </div>
+            </button>
+            <button class="recent" data-toast="Browser is not part of this demo">
+              <div class="recent-ic" style="display:grid;place-items:center;color:#6b6b6b">
+                <svg width="26" height="26" viewBox="0 0 48 48"><use href="#i-browser"/></svg>
+              </div>
+              <div>
+                <div class="recent-name">Browser</div>
+                <div class="recent-sub">com.android.browser</div>
+              </div>
+            </button>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- ================= 导航栏 ================= -->
+      <div class="navbar">
+        <button class="navbtn" data-nav="back" aria-label="Back">
+          <svg viewBox="0 0 24 24"><use href="#i-nav-back"/></svg>
+        </button>
+        <button class="navbtn" data-nav="home" aria-label="Home">
+          <svg viewBox="0 0 24 24"><use href="#i-nav-home"/></svg>
+        </button>
+        <button class="navbtn" data-nav="recents" aria-label="Recent apps">
+          <svg viewBox="0 0 24 24"><use href="#i-nav-recents"/></svg>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="caption">
+    <strong>Android 4.0 &middot; Ice Cream Sandwich</strong>
+    <span>Holo Dark &mdash; 纯 HTML / CSS / JS 复刻</span>
+  </div>
+</div>
+
+<!-- ============================================================
+     SVG 图标库
+     ============================================================ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+  <linearGradient id="g-green" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#b3e33f"/><stop offset="55%" stop-color="#8cc400"/><stop offset="100%" stop-color="#5c8a00"/>
+  </linearGradient>
+  <linearGradient id="g-blue" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#7fd8f7"/><stop offset="55%" stop-color="#33b5e5"/><stop offset="100%" stop-color="#1478a0"/>
+  </linearGradient>
+  <linearGradient id="g-orange" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#ffd166"/><stop offset="100%" stop-color="#e8890c"/>
+  </linearGradient>
+  <linearGradient id="g-steel" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#c3c9cf"/><stop offset="48%" stop-color="#8b939a"/><stop offset="100%" stop-color="#4d5459"/>
+  </linearGradient>
+  <linearGradient id="g-play" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#00d6b4"/><stop offset="52%" stop-color="#33b5e5"/><stop offset="100%" stop-color="#aa66cc"/>
+  </linearGradient>
+  <linearGradient id="g-purple" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#c99ae6"/><stop offset="100%" stop-color="#7a3f9c"/>
+  </linearGradient>
+
+  <!-- ===== 状态栏小图标 ===== -->
+  <symbol id="i-signal-s" viewBox="0 0 14 14">
+    <rect x="0" y="9.5" width="2.6" height="4.5" fill="currentColor"/>
+    <rect x="3.8" y="7" width="2.6" height="7" fill="currentColor"/>
+    <rect x="7.6" y="4.5" width="2.6" height="9.5" fill="currentColor"/>
+    <rect x="11.4" y="2" width="2.6" height="12" fill="currentColor" opacity=".38"/>
+  </symbol>
+  <symbol id="i-wifi-s" viewBox="0 0 14 14">
+    <path d="M7 12.4a1.3 1.3 0 100-2.6 1.3 1.3 0 000 2.6z" fill="currentColor"/>
+    <path d="M4.4 8.6a4.1 4.1 0 015.2 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M2.3 5.9a7.4 7.4 0 019.4 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-battery-s" viewBox="0 0 16 10">
+    <rect x=".6" y=".6" width="12.8" height="8.8" rx="1.4" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.1"/>
+    <rect x="2" y="2" width="8.4" height="6" fill="currentColor"/>
+    <rect x="14.2" y="3.2" width="1.4" height="3.6" rx=".7" fill="currentColor" fill-opacity=".6"/>
+  </symbol>
+  <symbol id="i-bell" viewBox="0 0 14 14">
+    <path d="M7 1.6a4 4 0 00-4 4v2.6L1.8 10h10.4L11 8.2V5.6a4 4 0 00-4-4z" fill="currentColor" opacity=".9"/>
+    <path d="M5.7 11.2a1.4 1.4 0 002.6 0z" fill="currentColor" opacity=".9"/>
+  </symbol>
+
+  <!-- ===== 导航栏 ===== -->
+  <symbol id="i-nav-back" viewBox="0 0 24 24">
+    <path d="M15.4 3.6L6 12l9.4 8.4z" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-nav-home" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="7.2" fill="none" stroke="currentColor" stroke-width="2"/>
+  </symbol>
+  <symbol id="i-nav-recents" viewBox="0 0 24 24">
+    <rect x="3.4" y="4.4" width="11.2" height="11.2" rx="1.2" fill="currentColor"/>
+    <rect x="9.4" y="9.4" width="11.2" height="11.2" rx="1.2" fill="currentColor" opacity=".38"/>
+  </symbol>
+
+  <!-- ===== 通用箭头 ===== -->
+  <symbol id="i-arrow-back" viewBox="0 0 24 24">
+    <path d="M10.5 4.2L3.4 11.3a1 1 0 000 1.4l7.1 7.1M4.2 12h16.4"
+          fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="square"/>
+  </symbol>
+
+  <!-- ===== 桌面 App 图标 ===== -->
+  <symbol id="i-camera" viewBox="0 0 48 48">
+    <rect x="4" y="13" width="40" height="28.5" rx="4" fill="url(#g-steel)"/>
+    <rect x="16.5" y="7.5" width="15" height="7.5" rx="2.4" fill="url(#g-steel)"/>
+    <circle cx="24" cy="27" r="10.2" fill="#0d1114"/>
+    <circle cx="24" cy="27" r="7.4" fill="url(#g-blue)"/>
+    <circle cx="21" cy="24.2" r="2.4" fill="#fff" opacity=".5"/>
+    <rect x="35" y="17" width="5" height="2.8" rx="1.4" fill="#ffbb33"/>
+  </symbol>
+
+  <symbol id="i-gallery" viewBox="0 0 48 48">
+    <rect x="4" y="9" width="40" height="30" rx="3" fill="#242b31"/>
+    <path d="M4 33.5l11.5-13 8.5 9.5 7-7L44 34v2.5a2.5 2.5 0 01-2.5 2.5H6.5A2.5 2.5 0 014 36.5z" fill="url(#g-green)"/>
+    <circle cx="34.5" cy="18" r="3.6" fill="#ffd24d"/>
+  </symbol>
+
+  <symbol id="i-play" viewBox="0 0 48 48">
+    <path d="M13 6.6l24.6 17.4L13 41.4z" fill="url(#g-play)"/>
+    <path d="M13 6.6L32.4 24 13 41.4z" fill="#fff" opacity=".12"/>
+  </symbol>
+
+  <symbol id="i-maps" viewBox="0 0 48 48">
+    <path d="M6 10.5l12-3.5 12 3.5 12-3.5v30.5l-12 3.5-12-3.5-12 3.5z" fill="#e6e0cc"/>
+    <path d="M18 7l12 3.5v30.5L18 37.5z" fill="#a9c76b"/>
+    <path d="M30 10.5l12-3.5v30.5l-12 3.5z" fill="#cfe0a8"/>
+    <path d="M6 10.5l12-3.5v30.5L6 41z" fill="#f0ebda"/>
+    <path d="M27 13.5c-3.9 0-7 3-7 6.7 0 5 7 12.3 7 12.3s7-7.3 7-12.3c0-3.7-3.1-6.7-7-6.7z" fill="#e04b3a"/>
+    <circle cx="27" cy="20.4" r="2.6" fill="#fff"/>
+  </symbol>
+
+  <symbol id="i-voice" viewBox="0 0 48 48">
+    <rect x="17" y="5" width="14" height="25" rx="7" fill="url(#g-blue)"/>
+    <path d="M10.5 23.5v1.8a13.5 13.5 0 0027 0v-1.8" fill="none" stroke="url(#g-blue)" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M24 38.8V44" fill="none" stroke="url(#g-blue)" stroke-width="3.6" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="i-news" viewBox="0 0 48 48">
+    <rect x="5" y="8" width="38" height="32" rx="2.5" fill="#ececec"/>
+    <rect x="9.5" y="12.5" width="17" height="11" rx="1" fill="#7fc4e6"/>
+    <path d="M9.5 12.5h17v11h-17z" fill="none"/>
+    <g fill="#8d8d8d">
+      <rect x="30" y="12.5" width="8.5" height="2.2" rx="1.1"/>
+      <rect x="30" y="17" width="8.5" height="2.2" rx="1.1"/>
+      <rect x="30" y="21.5" width="6" height="2.2" rx="1.1"/>
+      <rect x="9.5" y="28" width="29" height="2.4" rx="1.2"/>
+      <rect x="9.5" y="33" width="21" height="2.4" rx="1.2"/>
+    </g>
+  </symbol>
+
+  <symbol id="i-books" viewBox="0 0 48 48">
+    <path d="M7 7.5h12a5 5 0 015 5V41a4 4 0 00-4-3.5H7z" fill="#33b5e5"/>
+    <path d="M41 7.5H29a5 5 0 00-5 5V41a4 4 0 014-3.5h13z" fill="#7fd8f7"/>
+    <path d="M24 12.5V41" stroke="#0d3346" stroke-width="1.6" opacity=".35"/>
+  </symbol>
+
+  <symbol id="i-movies" viewBox="0 0 48 48">
+    <rect x="4" y="10" width="40" height="28" rx="3" fill="#2b3036"/>
+    <g fill="#d9251c">
+      <rect x="4" y="10" width="40" height="4.2"/>
+      <rect x="4" y="33.8" width="40" height="4.2"/>
+      <rect x="8" y="14.2" width="3.4" height="3.6"/>
+      <rect x="16" y="14.2" width="3.4" height="3.6"/>
+      <rect x="24" y="14.2" width="3.4" height="3.6"/>
+      <rect x="32" y="14.2" width="3.4" height="3.6"/>
+      <rect x="8" y="30.2" width="3.4" height="3.6"/>
+      <rect x="16" y="30.2" width="3.4" height="3.6"/>
+      <rect x="24" y="30.2" width="3.4" height="3.6"/>
+      <rect x="32" y="30.2" width="3.4" height="3.6"/>
+    </g>
+    <path d="M20 18.5l11 5.5-11 5.5z" fill="#fff"/>
+  </symbol>
+
+  <symbol id="i-calc" viewBox="0 0 48 48">
+    <rect x="9" y="4.5" width="30" height="39" rx="3" fill="#2b3238"/>
+    <rect x="13" y="9" width="22" height="9" rx="1.4" fill="#9ad14b"/>
+    <g fill="#67747f">
+      <rect x="13" y="22" width="6" height="5.4" rx=".8"/><rect x="21" y="22" width="6" height="5.4" rx=".8"/><rect x="29" y="22" width="6" height="5.4" rx=".8"/>
+      <rect x="13" y="30" width="6" height="5.4" rx=".8"/><rect x="21" y="30" width="6" height="5.4" rx=".8"/><rect x="29" y="30" width="6" height="5.4" rx=".8"/>
+      <rect x="13" y="38" width="14" height="4" rx=".8"/>
+    </g>
+    <rect x="29" y="38" width="6" height="4" rx=".8" fill="#ff8800"/>
+  </symbol>
+
+  <symbol id="i-calendar" viewBox="0 0 48 48">
+    <rect x="7" y="9" width="34" height="33" rx="2.5" fill="#ececec"/>
+    <path d="M7 11.5A2.5 2.5 0 019.5 9h29a2.5 2.5 0 012.5 2.5V18H7z" fill="#d6453c"/>
+    <text x="24" y="36.5" text-anchor="middle" font-size="17" font-weight="500"
+          font-family="Roboto,Arial,sans-serif" fill="#3a3a3a">27</text>
+    <rect x="14" y="5.6" width="3.2" height="6.2" rx="1.6" fill="#9a9a9a"/>
+    <rect x="30.8" y="5.6" width="3.2" height="6.2" rx="1.6" fill="#9a9a9a"/>
+  </symbol>
+
+  <symbol id="i-gmail" viewBox="0 0 48 48">
+    <rect x="5" y="12" width="38" height="25" rx="2.4" fill="#f6f6f6"/>
+    <path d="M6.5 14.5L24 28l17.5-13.5" fill="none" stroke="#d6453c" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M6.5 14.5v19M41.5 14.5v19" fill="none" stroke="#d6453c" stroke-width="3.4" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="i-phone" viewBox="0 0 48 48">
+    <g transform="scale(2)">
+      <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"
+            fill="url(#g-green)"/>
+    </g>
+  </symbol>
+
+  <symbol id="i-music" viewBox="0 0 48 48">
+    <circle cx="15.5" cy="34.5" r="7.2" fill="url(#g-orange)"/>
+    <circle cx="35.5" cy="29.5" r="7.2" fill="url(#g-orange)"/>
+    <path d="M22.5 34.5V12.8L42.5 8.5v21" fill="none" stroke="url(#g-orange)" stroke-width="5.2" stroke-linejoin="round"/>
+  </symbol>
+
+  <symbol id="i-clock" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="18.5" fill="#12181d"/>
+    <circle cx="24" cy="24" r="17.4" fill="none" stroke="url(#g-steel)" stroke-width="3"/>
+    <path d="M24 11.5V24l8.6 5.4" fill="none" stroke="#eaf6ff" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="24" cy="24" r="2" fill="#33b5e5"/>
+  </symbol>
+
+  <symbol id="i-downloads" viewBox="0 0 48 48">
+    <path d="M8 24h32a3 3 0 013 3v12a3 3 0 01-3 3H8a3 3 0 01-3-3V27a3 3 0 013-3z" fill="url(#g-green)"/>
+    <path d="M24 5.5v17.5M24 23l-7.5-7.5M24 23l7.5-7.5"
+          fill="none" stroke="#e8f7c8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
+  <symbol id="i-youtube" viewBox="0 0 48 48">
+    <rect x="3" y="10" width="42" height="28" rx="8.5" fill="#d9251c"/>
+    <rect x="3" y="10" width="42" height="13" rx="8.5" fill="#fff" opacity=".10"/>
+    <path d="M20 17.5l12.5 6.5L20 30.5z" fill="#fff"/>
+  </symbol>
+
+  <symbol id="i-people" viewBox="0 0 48 48">
+    <circle cx="24" cy="15.5" r="8.8" fill="url(#g-blue)"/>
+    <path d="M8.2 41c0-9.1 7-14.8 15.8-14.8S39.8 31.9 39.8 41z" fill="url(#g-blue)"/>
+    <path d="M17.5 11.5a6.6 6.6 0 019-2.2" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".45"/>
+  </symbol>
+
+  <symbol id="i-messaging" viewBox="0 0 48 48">
+    <path d="M7.5 10.5h33a3 3 0 013 3v17a3 3 0 01-3 3H23.5l-9.5 8.5v-8.5h-6.5a3 3 0 01-3-3v-17a3 3 0 013-3z" fill="url(#g-green)"/>
+    <g fill="#2c4a00" opacity=".5">
+      <rect x="11" y="18" width="26" height="2.6" rx="1.3"/>
+      <rect x="11" y="24" width="18" height="2.6" rx="1.3"/>
+    </g>
+  </symbol>
+
+  <symbol id="i-browser" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="18" fill="url(#g-blue)"/>
+    <g fill="none" stroke="#0b2f40" stroke-width="1.6" opacity=".5">
+      <circle cx="24" cy="24" r="18"/>
+      <ellipse cx="24" cy="24" rx="8" ry="18"/>
+      <path d="M6 24h36M8.8 15h30.4M8.8 33h30.4"/>
+    </g>
+  </symbol>
+
+  <symbol id="i-gear" viewBox="0 0 48 48">
+    <g fill="url(#g-steel)">
+      <circle cx="24" cy="24" r="16.2"/>
+      <rect x="21" y="1.6" width="6" height="9" rx="1.6"/>
+      <rect x="21" y="1.6" width="6" height="9" rx="1.6" transform="rotate(45 24 24)"/>
+      <rect x="21" y="1.6" width="6" height="9" rx="1.6" transform="rotate(90 24 24)"/>
+      <rect x="21" y="1.6" width="6" height="9" rx="1.6" transform="rotate(135 24 24)"/>
+      <rect x="21" y="1.6" width="6" height="9" rx="1.6" transform="rotate(180 24 24)"/>
+      <rect x="21" y="1.6" width="6" height="9" rx="1.6" transform="rotate(225 24 24)"/>
+      <rect x="21" y="1.6" width="6" height="9" rx="1.6" transform="rotate(270 24 24)"/>
+      <rect x="21" y="1.6" width="6" height="9" rx="1.6" transform="rotate(315 24 24)"/>
+    </g>
+    <circle cx="24" cy="24" r="6.4" fill="#141719"/>
+    <circle cx="24" cy="24" r="6.4" fill="none" stroke="#000" stroke-width="1"/>
+  </symbol>
+
+  <symbol id="i-lab-app" viewBox="0 0 48 48">
+    <rect x="7" y="7" width="34" height="34" rx="5" fill="#2a2033"/>
+    <g fill="url(#g-purple)">
+      <rect x="13" y="13" width="9" height="9" rx="2"/>
+      <rect x="26" y="13" width="9" height="9" rx="2" opacity=".55"/>
+      <rect x="13" y="26" width="9" height="9" rx="2" opacity=".55"/>
+      <rect x="26" y="26" width="9" height="9" rx="2"/>
+    </g>
+  </symbol>
+
+  <!-- ===== 设置行图标（24 / currentColor） ===== -->
+  <symbol id="ic-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+    <path d="M2.4 8.7a14.2 14.2 0 0119.2 0"/>
+    <path d="M5.7 12.2a9.4 9.4 0 0112.6 0"/>
+    <path d="M9 15.6a4.6 4.6 0 016 0"/>
+    <circle cx="12" cy="19" r="1.5" fill="currentColor" stroke="none"/>
+  </symbol>
+
+  <symbol id="ic-bt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7.2 7.3l9.6 9.4L12 21V3l4.8 4.3L7.2 16.7"/>
+  </symbol>
+
+  <symbol id="ic-data" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7.6 20.5V3.5M7.6 3.5L3.8 7.3M7.6 3.5l3.8 3.8"/>
+    <path d="M16.4 3.5v17M16.4 20.5l3.8-3.8M16.4 20.5l-3.8-3.8"/>
+  </symbol>
+
+  <symbol id="ic-more" viewBox="0 0 24 24" fill="currentColor">
+    <circle cx="5.4" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="18.6" cy="12" r="1.9"/>
+  </symbol>
+
+  <symbol id="ic-sound" viewBox="0 0 24 24">
+    <path d="M3.4 9h3.9l5-4.2v14.4l-5-4.2H3.4z" fill="currentColor"/>
+    <path d="M15.6 8.6a5 5 0 010 6.8M18.4 5.8a9 9 0 010 12.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="ic-display" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+    <rect x="2.4" y="4.2" width="19.2" height="13" rx="1.6"/>
+    <path d="M8.6 20.8h6.8M12 17.4v3.4" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="ic-storage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+    <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="2.2"/>
+    <circle cx="12" cy="12" r="4.6"/>
+    <circle cx="12" cy="12" r="1" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="ic-battery" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+    <rect x="2.2" y="6.4" width="17.2" height="11.2" rx="1.6"/>
+    <rect x="4.4" y="8.6" width="8" height="6.8" fill="currentColor" stroke="none"/>
+    <path d="M21.4 10v4" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="ic-apps" viewBox="0 0 24 24" fill="currentColor">
+    <rect x="3" y="3" width="7.6" height="7.6" rx="1.2"/>
+    <rect x="13.4" y="3" width="7.6" height="7.6" rx="1.2"/>
+    <rect x="3" y="13.4" width="7.6" height="7.6" rx="1.2"/>
+    <rect x="13.4" y="13.4" width="7.6" height="7.6" rx="1.2"/>
+  </symbol>
+
+  <symbol id="ic-location" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+    <path d="M12 21.2s7-6.4 7-11.3a7 7 0 10-14 0c0 4.9 7 11.3 7 11.3z"/>
+    <circle cx="12" cy="9.7" r="2.6"/>
+  </symbol>
+
+  <symbol id="ic-security" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+    <path d="M12 2.6l8.2 3v6.6c0 5.1-3.5 8.3-8.2 9.2-4.7-.9-8.2-4.1-8.2-9.2V5.6z"/>
+  </symbol>
+
+  <symbol id="ic-language" viewBox="0 0 24 24">
+    <path d="M3.2 19L9.4 4.4 15.6 19M5.6 14.2h7.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M16.6 19h4.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" opacity=".55"/>
+  </symbol>
+
+  <symbol id="ic-backup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20.2 12a8.2 8.2 0 11-2.6-6"/>
+    <path d="M20.2 3.2v5.2h-5.2"/>
+  </symbol>
+
+  <symbol id="ic-account" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+    <circle cx="9.8" cy="8.4" r="4"/>
+    <path d="M2.4 20.2c0-4.2 3.4-6.9 7.4-6.9 1.4 0 2.7.3 3.8.9"/>
+    <path d="M17.6 13.8v6.4M14.4 17h6.4"/>
+  </symbol>
+
+  <symbol id="ic-lab" viewBox="0 0 24 24">
+    <path d="M9.4 3v6.2L4.2 18a2 2 0 001.7 3h12.2a2 2 0 001.7-3l-5.2-8.8V3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M8.4 3h7.2M6.6 15.4h10.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="ic-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+    <circle cx="12" cy="12" r="9.2"/>
+    <path d="M12 10.8v6" stroke-linecap="round" stroke-width="1.9"/>
+    <circle cx="12" cy="7.4" r="1.15" fill="currentColor" stroke="none"/>
+  </symbol>
+
+  <symbol id="ic-brightness" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+    <circle cx="12" cy="12" r="4"/>
+    <path d="M12 2.2v2.6M12 19.2v2.6M2.2 12h2.6M19.2 12h2.6M5.1 5.1l1.8 1.8M17.1 17.1l1.8 1.8M18.9 5.1l-1.8 1.8M6.9 17.1l-1.8 1.8"/>
+  </symbol>
+
+  <symbol id="ic-gallery-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+    <rect x="3" y="4.6" width="18" height="14.8" rx="1.8"/>
+    <path d="M3 16.4l5.4-6 4 4.4 3.4-3.4L21 16"/>
+    <circle cx="16.4" cy="8.6" r="1.6"/>
+  </symbol>
+
+  <symbol id="ic-rotate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20.4 12a8.4 8.4 0 11-2.9-6.4"/>
+    <path d="M20.4 3v5.4h-5.4"/>
+    <rect x="10.4" y="7.6" width="7" height="9" rx="1.2" opacity=".55"/>
+  </symbol>
+
+  <symbol id="ic-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+    <circle cx="12" cy="12" r="9"/>
+    <path d="M12 6.6V12l3.6 2.4"/>
+  </symbol>
+
+  <symbol id="ic-font" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2.6 19.4L8.4 5 14.2 19.4M4.8 14.6h7.2"/>
+    <path d="M15.6 19.4L19.2 11l3.6 8.4M17.1 16.4h4.2"/>
+  </symbol>
+
+  <symbol id="ic-bell-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+    <path d="M12 3.2a6 6 0 00-6 6v4.4L4.2 18h15.6L18 13.6V9.2a6 6 0 00-6-6z"/>
+    <path d="M9.8 20.4a2.4 2.4 0 004.4 0" stroke-linecap="round"/>
+  </symbol>
+</defs>
+</svg>
+
+<script>
+(function () {
+  'use strict';
+
+  var host = document.querySelector('.screen-host');
+  var screens = {};
+  Array.prototype.forEach.call(document.querySelectorAll('.screen'), function (el) {
+    screens[el.dataset.screen] = el;
+  });
+
+  var stack = ['home'];
+
+  /* ---------------- 屏幕栈 ---------------- */
+
+  function paint() {
+    var cur = stack[stack.length - 1];
+    var prev = stack[stack.length - 2];
+    for (var id in screens) {
+      var el = screens[id];
+      el.classList.toggle('is-active', id === cur);
+      el.classList.toggle('is-below', id === prev);
+    }
+  }
+
+  function push(id) {
+    if (!screens[id] || stack[stack.length - 1] === id) return;
+    stack.push(id);
+    paint();
+  }
+
+  function pop() {
+    if (stack.length <= 1) return false;
+    stack.pop();
+    paint();
+    return true;
+  }
+
+  function goHome() {
+    stack = ['home'];
+    paint();
+  }
+
+  function launch(id) {
+    if (!screens[id]) return;
+    stack = ['home', id];
+    paint();
+  }
+
+  function currentId() {
+    return stack[stack.length - 1];
+  }
+
+  /* ---------------- Toast ---------------- */
+
+  var toastEl = null, toastTimer = null;
+
+  function toast(msg) {
+    if (!toastEl) {
+      toastEl = document.createElement('div');
+      toastEl.className = 'toast';
+      host.appendChild(toastEl);
+    }
+    toastEl.textContent = msg;
+    toastEl.classList.remove('show');
+    void toastEl.offsetWidth;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2300);
+  }
+
+  /* ---------------- Dialog ---------------- */
+
+  var openScrim = null;
+
+  function dialog(opt) {
+    if (openScrim) openScrim.remove();
+
+    var scrim = document.createElement('div');
+    scrim.className = 'scrim';
+
+    var box = document.createElement('div');
+    box.className = 'dialog';
+
+    if (opt.title) {
+      var t = document.createElement('div');
+      t.className = 'dialog-title';
+      t.textContent = opt.title;
+      box.appendChild(t);
+    }
+
+    var b = document.createElement('div');
+    b.className = 'dialog-body';
+    b.innerHTML = opt.message;
+    box.appendChild(b);
+
+    var actions = document.createElement('div');
+    actions.className = 'dialog-actions';
+
+    (opt.buttons || [{ label: 'OK' }]).forEach(function (cfg) {
+      var btn = document.createElement('button');
+      btn.textContent = cfg.label;
+      btn.addEventListener('click', function () {
+        close();
+        if (cfg.action) cfg.action();
+      });
+      actions.appendChild(btn);
+    });
+
+    box.appendChild(actions);
+    scrim.appendChild(box);
+    host.appendChild(scrim);
+    openScrim = scrim;
+
+    requestAnimationFrame(function () { scrim.classList.add('show'); });
+
+    function close() {
+      scrim.classList.remove('show');
+      setTimeout(function () {
+        scrim.remove();
+        if (openScrim === scrim) openScrim = null;
+      }, 220);
+    }
+
+    scrim.addEventListener('click', function (e) {
+      if (e.target === scrim) close();
+    });
+
+    return { close: close, box: box, scrim: scrim };
+  }
+
+  /* ---------------- 弹层菜单 ---------------- */
+
+  var popup = null;
+
+  function closePopup() {
+    if (!popup) return;
+    var p = popup;
+    popup = null;
+    p.classList.remove('show');
+    setTimeout(function () { p.remove(); }, 150);
+  }
+
+  function toggleMenu(anchor) {
+    var screen = anchor.closest('.screen');
+    if (popup) {
+      var same = popup.parentElement === screen;
+      closePopup();
+      if (same) return;
+    }
+
+    var p = document.createElement('div');
+    p.className = 'popup';
+    p.innerHTML =
+      '<button data-mi="About">About this demo</button>' +
+      '<button data-mi="Help">Help</button>' +
+      '<button data-mi="Settings">System settings</button>';
+
+    p.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      closePopup();
+      toast(b.dataset.mi === 'Settings' ? 'System settings — not available' : b.dataset.mi + ' — not implemented');
+    });
+
+    screen.appendChild(p);
+    popup = p;
+    requestAnimationFrame(function () { p.classList.add('show'); });
+  }
+
+  /* ---------------- 事件绑定 ---------------- */
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+
+    /* 点菜单外部先关闭菜单 */
+    if (popup && !t.closest('.popup') && !t.closest('[data-menu]')) closePopup();
+
+    /* 返回 */
+    var backBtn = t.closest('[data-back]');
+    if (backBtn) { pop(); return; }
+
+    /* 应用启动 / 页面内跳转 */
+    var appBtn = t.closest('[data-app]');
+    if (appBtn) {
+      var id = appBtn.dataset.app;
+      if (id && screens[id]) {
+        if (currentId() === 'home' || currentId() === 'recents') {
+          launch(id);
+        } else {
+          push(id);
+        }
+      } else {
+        toast('「' + (appBtn.dataset.label || 'App') + '」is not part of this demo');
+      }
+      return;
+    }
+
+    /* 返回 / 主页 / 最近 */
+    var nav = t.closest('[data-nav]');
+    if (nav) {
+      var kind = nav.dataset.nav;
+      if (kind === 'back') {
+        if (!pop()) toast('Nothing to go back to');
+      } else if (kind === 'home') {
+        if (popup) closePopup();
+        goHome();
+      } else if (kind === 'recents') {
+        stack = ['home', 'recents'];
+        paint();
+      }
+      return;
+    }
+
+    /* 开关 */
+    var sw = t.closest('.switch');
+    if (sw) {
+      e.stopPropagation();
+      var on = sw.classList.toggle('on');
+      sw.setAttribute('aria-checked', String(on));
+      var name = sw.dataset.switch || 'Setting';
+      if (name === 'Wi-Fi') {
+        var sub = document.querySelector('[data-wifi-sub]');
+        if (sub) sub.textContent = on ? 'Connected to Holo-Net' : 'Off';
+      }
+      toast(name + (on ? ' on' : ' off'));
+      return;
+    }
+
+    /* Checkbox */
+    var chk = t.closest('[data-check]');
+    if (chk) {
+      var cb = chk.querySelector('.cbx');
+      if (cb) cb.classList.toggle('on');
+      return;
+    }
+
+    /* Radio */
+    var rad = t.closest('[data-radio]');
+    if (rad) {
+      var group = rad.parentElement;
+      Array.prototype.forEach.call(group.querySelectorAll('[data-radio] .rdo'), function (r) {
+        r.classList.remove('on');
+      });
+      var self = rad.querySelector('.rdo');
+      if (self) self.classList.add('on');
+      return;
+    }
+
+    /* 菜单 */
+    var menuBtn = t.closest('[data-menu]');
+    if (menuBtn) {
+      e.stopPropagation();
+      toggleMenu(menuBtn);
+      return;
+    }
+
+    /* 对话框 */
+    var dlg = t.closest('[data-dialog]');
+    if (dlg) {
+      runDialog(dlg.dataset.dialog);
+      return;
+    }
+
+    /* Spinner */
+    var sp = t.closest('[data-spinner]');
+    if (sp) {
+      openSpinner(sp);
+      return;
+    }
+
+    /* 可打印提示的行 */
+    var rowToast = t.closest('[data-toast]');
+    if (rowToast) {
+      toast(rowToast.dataset.toast);
+      return;
+    }
+
+    /* 点空白关闭菜单 */
+    if (popup && !t.closest('.popup')) closePopup();
+  });
+
+  /* ---------------- Spinner / 选择器 ---------------- */
+
+  var sleepOpts = ['15 seconds', '30 seconds', '1 minute', '2 minutes', '5 minutes', '10 minutes', '30 minutes'];
+  var demoOpts = ['Ice Cream Sandwich', 'Jelly Bean', 'KitKat', 'Lollipop'];
+
+  function openSpinner(el) {
+    var key = el.dataset.spinner;
+    var opts = key === 'sleep' ? sleepOpts : demoOpts;
+    var target = el.querySelector('[data-val="' + key + '"]');
+    var cur = target ? target.textContent : '';
+
+    var list = document.createElement('div');
+    list.className = 'opt-list';
+    opts.forEach(function (o) {
+      var b = document.createElement('button');
+      b.textContent = o;
+      if (o === cur) b.className = 'sel';
+      b.addEventListener('click', function () {
+        if (target) target.textContent = o;
+        ref.close();
+        toast(o);
+      });
+      list.appendChild(b);
+    });
+
+    var ref = dialog({
+      title: key === 'sleep' ? 'Sleep' : 'Select',
+      message: '<div class="opt-wrap"></div>',
+      buttons: [{ label: 'Cancel' }]
+    });
+
+    var wrap = ref.box.querySelector('.opt-wrap');
+    if (wrap) wrap.appendChild(list);
+
+    var sel = list.querySelector('.sel');
+    if (sel && sel.scrollIntoView) {
+      sel.scrollIntoView({ block: 'nearest' });
+    }
+  }
+
+  /* ---------------- 各类对话框 ---------------- */
+
+  function runDialog(key) {
+    if (key === 'fontsize') {
+      var sizes = ['Small', 'Normal', 'Large', 'Huge'];
+      var list = document.createElement('div');
+      list.className = 'opt-list';
+      var ref;
+
+      sizes.forEach(function (s) {
+        var b = document.createElement('button');
+        b.textContent = s;
+        if (s === 'Normal') b.className = 'sel';
+        b.addEventListener('click', function () {
+          var v = document.querySelector('[data-val="fontsize"]');
+          if (v) v.textContent = s;
+          ref.close();
+          toast('Font size: ' + s);
+        });
+        list.appendChild(b);
+      });
+
+      ref = dialog({
+        title: 'Font size',
+        message: '<div class="opt-wrap"></div>',
+        buttons: [{ label: 'Cancel' }]
+      });
+
+      var wrap = ref.box.querySelector('.opt-wrap');
+      if (wrap) wrap.appendChild(list);
+      return;
+    }
+
+    if (key === 'location') {
+      dialog({
+        title: 'Location services',
+        message: 'Allow apps to use your location. This demo does not access any real location data.',
+        buttons: [
+          { label: 'Cancel' },
+          { label: 'Agree', action: function () { toast('Location services enabled'); } }
+        ]
+      });
+      return;
+    }
+
+    if (key === 'alert') {
+      dialog({
+        title: 'Holo AlertDialog',
+        message: 'Title 下方是 2px 的 #33B5E5 蓝线，按钮为无底色的蓝色文字。这是 Android 4.x 最具辨识度的对话框样式。',
+        buttons: [
+          { label: 'Cancel' },
+          { label: 'OK', action: function () { toast('OK pressed'); } }
+        ]
+      });
+      return;
+    }
+  }
+
+  /* ---------------- SeekBar ---------------- */
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-seek]'), function (el) {
+    var dragging = false;
+
+    function setFromEvent(e) {
+      var r = el.getBoundingClientRect();
+      var p = (e.clientX - r.left - 11) / (r.width - 22);
+      p = Math.max(0, Math.min(1, p));
+      el.style.setProperty('--p', p.toFixed(4));
+    }
+
+    el.addEventListener('pointerdown', function (e) {
+      dragging = true;
+      el.setPointerCapture(e.pointerId);
+      setFromEvent(e);
+    });
+    el.addEventListener('pointermove', function (e) {
+      if (dragging) setFromEvent(e);
+    });
+    el.addEventListener('pointerup', function (e) {
+      dragging = false;
+      if (el.releasePointerCapture) {
+        try { el.releasePointerCapture(e.pointerId); } catch (err) {}
+      }
+    });
+    el.addEventListener('pointercancel', function () { dragging = false; });
+  });
+
+  /* ---------------- 时钟 ---------------- */
+
+  var sbClock = document.getElementById('sb-clock');
+  var hwTime = document.getElementById('hw-time');
+  var hwDate = document.getElementById('hw-date');
+
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+
+  function tick() {
+    var d = new Date();
+    var h24 = d.getHours();
+    var m = d.getMinutes();
+    var h12 = h24 % 12;
+    if (h12 === 0) h12 = 12;
+
+    if (sbClock) sbClock.textContent = h12 + ':' + pad(m);
+    if (hwTime) hwTime.textContent = h12 + ':' + pad(m);
+
+    if (hwDate) {
+      try {
+        hwDate.textContent = d.toLocaleDateString('en-US', {
+          weekday: 'long', month: 'long', day: 'numeric'
+        });
+      } catch (err) {
+        hwDate.textContent = d.toDateString();
+      }
+    }
+  }
+
+  tick();
+  setInterval(tick, 15000);
+
+  /* ---------------- 初始化 ---------------- */
+
+  var hashId = location.hash.replace(/^#\/?/, '');
+  if (hashId && screens[hashId]) {
+    stack = hashId === 'home' ? ['home'] : ['home', hashId];
+  }
+
+  paint();
+
+  // 键盘操作：Esc = 返回
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      if (popup) { closePopup(); return; }
+      if (openScrim) {
+        var c = openScrim.querySelector('.dialog-actions button');
+        if (c) c.click();
+        return;
+      }
+      pop();
+    }
+  });
+
+  window.__holo = { push: push, pop: pop, home: goHome, toast: toast, dialog: dialog };
+})();
+</script>
+
+<style>
+.opt-wrap{ margin:-4px 0 0; max-height:270px; overflow-y:auto; scrollbar-width:thin; scrollbar-color:rgba(51,181,229,.45) transparent; }
+.opt-wrap::-webkit-scrollbar{ width:5px; }
+.opt-wrap::-webkit-scrollbar-thumb{ background:rgba(51,181,229,.45); border-radius:3px; }
+.opt-list{ display:flex; flex-direction:column; margin:0 -20px; }
+.opt-list button{
+  display:flex; align-items:center; gap:10px;
+  width:100%; padding:12px 20px;
+  font-size:14.5px; color:#d8d8d8; text-align:left;
+  transition:background .1s;
+}
+.opt-list button:active{ background:rgba(51,181,229,.35); }
+.opt-list button.sel{ color:var(--blue); }
+.opt-list button.sel::after{ content:"✓"; margin-left:auto; font-size:14px; }
+</style>
+
+</body>
+</html>

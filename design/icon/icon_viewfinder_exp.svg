@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- 录屏应用图标 · BETA 渠道
+     取景框四角括号 + REC 红点 + 右下角版本徽标
+
+     徽标的几何是刻意算过的：取景框右下角的圆弧圆心在 (704,704)、半径 48，
+     而徽标左上圆角取 rx=52、rect 从 (700,700) 起，
+     于是它的圆心正好落在 (752,752)——与取景框拐角同心。
+     这样徽标是「长在角上」而不是「挂在角下」，不会出现缝隙。
+
+     配色：括号 #0A59F7（主蓝），红点 #E84026（录制红），徽标 #4AD6ED（BETA 青） -->
+
+<svg
+   viewBox="0 0 1024 1024"
+   width="1024"
+   height="1024"
+   version="1.1"
+   id="svg4"
+   sodipodi:docname="icon_viewfinder_exp.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs4">
+    <rect
+       x="659.77843"
+       y="726.95044"
+       width="282.12245"
+       height="116.43149"
+       id="rect16" />
+    <filter
+       y="-0.065358231"
+       height="1.1307165"
+       inkscape:menu-tooltip="Darkens the edge with an inner blur and adds a flexible glow"
+       inkscape:menu="Shadows and Glows"
+       inkscape:label="Dark and Glow"
+       style="color-interpolation-filters:sRGB;"
+       id="filter5"
+       x="-0.035922337"
+       width="1.0718447">
+      <feGaussianBlur
+         stdDeviation="5"
+         result="result6"
+         id="feGaussianBlur4" />
+      <feComposite
+         result="result8"
+         in="SourceGraphic"
+         operator="atop"
+         in2="result6"
+         id="feComposite4" />
+      <feComposite
+         result="result9"
+         operator="over"
+         in2="SourceAlpha"
+         in="result8"
+         id="feComposite5" />
+      <feColorMatrix
+         values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0 "
+         result="result10"
+         id="feColorMatrix5" />
+      <feBlend
+         in="result10"
+         mode="normal"
+         in2="result6"
+         id="feBlend5" />
+    </filter>
+    <filter
+       y="-0.10457317"
+       height="1.2254859"
+       inkscape:menu-tooltip="Cut out, add inner shadow and colorize some parts of an image"
+       inkscape:menu="Shadows and Glows"
+       inkscape:label="Emergence"
+       style="color-interpolation-filters:sRGB;"
+       id="filter7"
+       x="-0.05747574"
+       width="1.1239321">
+      <feGaussianBlur
+         stdDeviation="5"
+         result="result6"
+         id="feGaussianBlur6" />
+      <feComposite
+         result="result8"
+         in="SourceGraphic"
+         operator="atop"
+         in2="result6"
+         id="feComposite6" />
+      <feComposite
+         result="result9"
+         operator="over"
+         in2="SourceAlpha"
+         in="result8"
+         id="feComposite7" />
+      <feColorMatrix
+         values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0 "
+         result="result10"
+         id="feColorMatrix7" />
+      <feBlend
+         in="result10"
+         mode="normal"
+         in2="result6"
+         id="feBlend7"
+         result="fbSourceGraphic" />
+      <feColorMatrix
+         result="fbSourceGraphicAlpha"
+         in="fbSourceGraphic"
+         values="0 0 0 -1 0 0 0 0 -1 0 0 0 0 -1 0 0 0 0 1 0"
+         id="feColorMatrix8" />
+      <feColorMatrix
+         id="feColorMatrix9"
+         values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.21 0.72 0.07 0 0 "
+         result="result1"
+         in="fbSourceGraphic" />
+      <feColorMatrix
+         id="feColorMatrix10"
+         values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 2 0 "
+         result="result9" />
+      <feComposite
+         id="feComposite10"
+         in2="result9"
+         in="fbSourceGraphic"
+         operator="in"
+         result="result4" />
+      <feFlood
+         id="feFlood10"
+         result="result2"
+         flood-color="rgb(0,0,0)" />
+      <feComposite
+         id="feComposite11"
+         in2="result9"
+         operator="in"
+         result="result10" />
+      <feComposite
+         id="feComposite12"
+         in2="result4"
+         operator="atop" />
+      <feGaussianBlur
+         id="feGaussianBlur12"
+         stdDeviation="3"
+         result="result8" />
+      <feOffset
+         id="feOffset12"
+         dx="3"
+         dy="3"
+         result="result3"
+         in="result8" />
+      <feFlood
+         id="feFlood12"
+         flood-opacity="1"
+         flood-color="rgb(219,173,62)"
+         result="result5" />
+      <feMerge
+         id="feMerge12"
+         result="result6">
+        <feMergeNode
+           id="feMergeNode12"
+           in="result5" />
+        <feMergeNode
+           id="feMergeNode13"
+           in="result3" />
+        <feMergeNode
+           id="feMergeNode14"
+           in="result4" />
+      </feMerge>
+      <feComposite
+         id="feComposite14"
+         in2="fbSourceGraphic"
+         operator="in"
+         result="result7" />
+    </filter>
+    <filter
+       inkscape:label="Inset"
+       inkscape:menu="Shadows and Glows"
+       inkscape:menu-tooltip="Shadowy outer bevel"
+       style="color-interpolation-filters:sRGB;"
+       id="filter16"
+       x="-0.036640783"
+       y="-0.066665394"
+       width="1.0732816"
+       height="1.1333308">
+      <feMorphology
+         result="result1"
+         in="SourceAlpha"
+         operator="dilate"
+         radius="3.6"
+         id="feMorphology14" />
+      <feGaussianBlur
+         stdDeviation="3.6"
+         in="result1"
+         result="result0"
+         id="feGaussianBlur14" />
+      <feDiffuseLighting
+         surfaceScale="-5"
+         id="feDiffuseLighting14">
+        <feDistantLight
+           elevation="45"
+           azimuth="225"
+           id="feDistantLight14" />
+      </feDiffuseLighting>
+      <feComposite
+         in2="result0"
+         operator="in"
+         result="result91"
+         id="feComposite15" />
+      <feComposite
+         in="SourceGraphic"
+         in2="result91"
+         id="feComposite16" />
+    </filter>
+  </defs>
+  <sodipodi:namedview
+     id="namedview4"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="0.66992188"
+     inkscape:cx="643.3586"
+     inkscape:cy="525.4344"
+     inkscape:window-width="1600"
+     inkscape:window-height="930"
+     inkscape:window-x="-6"
+     inkscape:window-y="-6"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg4" />
+  <!-- 取景框四角括号 -->
+  <g
+     fill="none"
+     stroke="#0A59F7"
+     stroke-width="64"
+     stroke-linecap="round"
+     id="g4">
+    <path
+       d="M272 420 L272 320 A48 48 0 0 1 320 272 L420 272"
+       id="path1" />
+    <path
+       d="M604 272 L704 272 A48 48 0 0 1 752 320 L752 420"
+       id="path2" />
+    <path
+       d="M752 604 L752 704 A48 48 0 0 1 704 752 L604 752"
+       id="path3" />
+    <path
+       d="M420 752 L320 752 A48 48 0 0 1 272 704 L272 604"
+       id="path4" />
+  </g>
+  <!-- REC 红点 -->
+  <circle
+     cx="512"
+     cy="512"
+     r="128"
+     fill="#E84026"
+     id="circle4" />
+  <!-- 版本徽标：左上圆心 (752,752) 与取景框右下角同心 -->
+  <rect
+     style="fill:#f9be24;fill-opacity:1;stroke-width:147.312;stroke-dasharray:none"
+     id="rect4"
+     width="266.13562"
+     height="173.81676"
+     x="631.57361"
+     y="687.21234"
+     rx="20.376036"
+     ry="18.933928" />
+  <text
+     xml:space="preserve"
+     id="text16"
+     style="writing-mode:lr-tb;direction:ltr;white-space:pre;shape-inside:url(#rect16);display:inline;fill:#4ad6ed;fill-opacity:1;stroke-width:150" />
+  <text
+     xml:space="preserve"
+     style="font-size:112px;letter-spacing:0px;writing-mode:lr-tb;direction:ltr;fill:#000000;fill-opacity:1;stroke-width:150"
+     x="664.01642"
+     y="812.94885"
+     id="text17"><tspan
+       sodipodi:role="line"
+       x="664.01642"
+       y="812.94885"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:112px;font-family:'Cascadia Code';-inkscape-font-specification:'Cascadia Code';letter-spacing:0px"
+       id="tspan18">EXP</tspan></text>
+</svg>

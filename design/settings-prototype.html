@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LiteRecord · 录屏设置页原型</title>
+<style>
+/* ==========================================================================
+   设计变量：遵循项目约定「UI 原生化」——不写死背景色，深浅色交给系统
+   ========================================================================== */
+:root{
+  --bg:#F1F3F5;
+  --card:#FFFFFF;
+  --card-press:rgba(0,0,0,.04);
+  --text:#182431;
+  --text-2:#66707A;
+  --text-3:#99A0A8;
+  --brand:#0A59F7;
+  --brand-press:#0847C4;
+  --danger:#E84026;
+  --warn:#ED6F21;
+  --divider:rgba(0,0,0,.06);
+  --track:rgba(0,0,0,.08);
+  --switch-off:rgba(0,0,0,.18);
+  --knob:#FFFFFF;
+  --stage:#DDE1E6;
+  --shadow:0 8px 24px rgba(0,0,0,.10);
+  --frame:#0B0B0B;
+}
+html[data-theme="dark"]{
+  --bg:#000000;
+  --card:#1C1C1E;
+  --card-press:rgba(255,255,255,.06);
+  --text:#E8EAED;
+  --text-2:#9AA0A6;
+  --text-3:#6E7479;
+  --brand:#317AF7;
+  --brand-press:#4C8BFF;
+  --danger:#FF5436;
+  --warn:#FF9838;
+  --divider:rgba(255,255,255,.08);
+  --track:rgba(255,255,255,.14);
+  --switch-off:rgba(255,255,255,.22);
+  --knob:#FFFFFF;
+  --stage:#141517;
+  --shadow:0 8px 24px rgba(0,0,0,.6);
+  --frame:#2A2A2C;
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:"HarmonyOS Sans SC","HarmonyOS Sans",-apple-system,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  background:var(--stage);
+  color:var(--text);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:32px;
+  padding:32px;
+  transition:background .2s;
+}
+
+/* ---------- 原型外壳（非 App 内元素） ---------- */
+.stage-side{width:300px;max-width:32vw;display:flex;flex-direction:column;gap:14px}
+.stage-side h1{font-size:17px;margin:0 0 2px;font-weight:600}
+.stage-side p{font-size:12.5px;line-height:1.7;color:var(--text-2);margin:0}
+.removed{background:var(--card);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);font-size:12.5px;line-height:1.65;color:var(--text-2)}
+.removed b{display:block;color:var(--text);font-size:13px;margin-bottom:8px;font-weight:600}
+.removed ul{margin:0;padding-left:16px}
+.removed li{margin:5px 0}
+.removed li::marker{color:var(--brand)}
+.removed .tag{display:inline-block;margin-top:9px;font-size:11px;color:var(--brand);border:1px solid color-mix(in srgb,var(--brand) 40%,transparent);border-radius:20px;padding:1px 8px}
+.theme-btn{
+  align-self:flex-start;border:1px solid var(--divider);background:var(--card);color:var(--text);
+  border-radius:20px;padding:7px 14px;font-size:12.5px;cursor:pointer;box-shadow:var(--shadow)
+}
+
+/* ---------- 手机外框 ---------- */
+.phone{
+  position:relative;
+  width:390px;height:800px;flex:0 0 auto;
+  background:var(--bg);
+  border-radius:44px;
+  border:8px solid var(--frame);
+  overflow:hidden;
+  box-shadow:0 24px 60px rgba(0,0,0,.28);
+  display:flex;flex-direction:column;
+}
+
+/* 状态栏 */
+.statusbar{
+  height:38px;flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;
+  padding:0 22px;font-size:13px;font-weight:600;color:var(--text)
+}
+.statusbar .right{display:flex;align-items:center;gap:5px}
+.sig{display:flex;align-items:flex-end;gap:1.5px;height:10px}
+.sig i{width:3px;background:var(--text);border-radius:1px;display:block}
+.sig i:nth-child(1){height:4px}.sig i:nth-child(2){height:6px}
+.sig i:nth-child(3){height:8px}.sig i:nth-child(4){height:10px}
+.batt{width:22px;height:11px;border:1.4px solid var(--text);border-radius:3px;position:relative;opacity:.9}
+.batt::after{content:"";position:absolute;right:-3.5px;top:3px;width:2px;height:5px;background:var(--text);border-radius:0 1px 1px 0}
+.batt i{position:absolute;inset:1.5px;width:72%;background:var(--text);border-radius:1.5px;display:block}
+
+/* 标题栏 */
+.navbar{
+  flex:0 0 auto;height:52px;display:flex;align-items:center;gap:10px;
+  padding:0 12px 0 8px;position:relative
+}
+.navbar .back{
+  width:40px;height:40px;border:0;background:transparent;color:var(--text);
+  display:grid;place-items:center;border-radius:50%;cursor:pointer
+}
+.navbar .back:active{background:var(--card-press)}
+.navbar .title{font-size:19px;font-weight:600;flex:1;text-align:center;padding-right:44px}
+
+/* 滚动内容 */
+.content{flex:1;overflow-y:auto;padding-bottom:96px;scrollbar-width:none}
+.content::-webkit-scrollbar{display:none}
+
+/* 分组标题 / 卡片 */
+.group-title{
+  font-size:13px;color:var(--text-2);font-weight:500;
+  padding:16px 28px 7px;letter-spacing:.2px
+}
+.card{
+  margin:0 12px;background:var(--card);border-radius:16px;overflow:hidden
+}
+
+/* ---------- 通用行 ---------- */
+.row{
+  display:flex;align-items:center;gap:12px;min-height:58px;
+  padding:9px 14px;position:relative;cursor:default
+}
+.row + .row::before{
+  content:"";position:absolute;left:66px;right:0;top:0;height:1px;background:var(--divider)
+}
+.row.tap{cursor:pointer}
+.row.tap:active{background:var(--card-press)}
+.row.disabled{opacity:.38;pointer-events:none}
+
+.icon{
+  width:32px;height:32px;flex:0 0 auto;border-radius:9px;display:grid;place-items:center;
+  background:color-mix(in srgb,var(--tint) 14%,transparent);
+  color:var(--tint)
+}
+.icon svg{width:19px;height:19px;display:block}
+
+.text{flex:1;min-width:0}
+.text .t{font-size:15.5px;line-height:1.35;color:var(--text)}
+.text .s{font-size:12.5px;line-height:1.45;color:var(--text-2);margin-top:2px}
+.text .s.warn{color:var(--warn)}
+.text .s.mono{font-family:"SF Mono",Consolas,monospace;letter-spacing:-.2px}
+
+/* 右侧值 + 箭头 */
+.value{font-size:14.5px;color:var(--text-2);white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.chev{width:16px;height:16px;flex:0 0 auto;color:var(--text-3)}
+.chev svg{width:16px;height:16px;display:block}
+
+/* ---------- 开关 ---------- */
+.switch{position:relative;width:44px;height:26px;flex:0 0 auto;display:block}
+.switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:2}
+.switch .trackx{
+  position:absolute;inset:0;border-radius:13px;background:var(--switch-off);
+  transition:background .22s cubic-bezier(.2,.8,.2,1)
+}
+.switch .trackx::after{
+  content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;
+  background:var(--knob);box-shadow:0 1px 3px rgba(0,0,0,.25);
+  transition:transform .22s cubic-bezier(.2,.8,.2,1)
+}
+.switch input:checked + .trackx{background:var(--brand)}
+.switch input:checked + .trackx::after{transform:translateX(18px)}
+
+/* ---------- 滑块行 ---------- */
+.slider-row{padding:12px 14px;position:relative}
+.slider-row + .slider-row::before{
+  content:"";position:absolute;left:66px;right:0;top:0;height:1px;background:var(--divider)
+}
+.slider-head{display:flex;align-items:center;gap:12px}
+.slider-head .text{flex:1}
+.slider-val{font-size:14.5px;color:var(--text-2);font-variant-numeric:tabular-nums}
+.slider-body{display:flex;align-items:center;gap:12px;margin-top:10px}
+.slider-body .spacer{width:32px;flex:0 0 auto}
+.slider{
+  -webkit-appearance:none;appearance:none;flex:1;height:20px;background:transparent;margin:0;cursor:pointer
+}
+.slider::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--track)}
+.slider::-webkit-slider-thumb{
+  -webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--brand);
+  border:2.5px solid #fff;margin-top:-8px;box-shadow:0 1px 4px rgba(0,0,0,.3)
+}
+html[data-theme="dark"] .slider::-webkit-slider-thumb{border-color:#1C1C1E}
+.slider::-moz-range-track{height:4px;border-radius:2px;background:var(--track)}
+.slider::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:var(--brand);border:2.5px solid #fff}
+.slider-scale{display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-3);margin-top:4px}
+.slider.disabled{opacity:.38;pointer-events:none}
+
+/* ---------- 说明行 ---------- */
+.note{
+  display:flex;gap:9px;margin:8px 14px 0;font-size:12px;line-height:1.6;color:var(--text-3)
+}
+.note svg{width:14px;height:14px;flex:0 0 auto;margin-top:2px}
+
+/* ---------- 底部状态 + 悬浮录制键 ---------- */
+.footer{
+  position:absolute;left:0;right:0;bottom:0;padding:10px 96px 26px 18px;
+  background:linear-gradient(to top,var(--bg) 62%,transparent)
+}
+.footer .state{font-size:12.5px;font-weight:500;color:var(--text-2);display:flex;align-items:center;gap:6px}
+.footer .state.rec{color:var(--danger)}
+.footer .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+.footer .state.rec .dot{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.footer .path{font-size:11.5px;color:var(--text-3);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.fab{
+  position:absolute;right:22px;bottom:34px;width:64px;height:64px;border-radius:50%;border:0;
+  background:var(--brand);color:#fff;display:grid;place-items:center;cursor:pointer;
+  box-shadow:0 8px 20px color-mix(in srgb,var(--brand) 45%,transparent);
+  transition:background .2s,transform .12s
+}
+.fab:active{transform:scale(.94)}
+.fab.rec{background:var(--danger);box-shadow:0 8px 20px color-mix(in srgb,var(--danger) 45%,transparent)}
+.fab svg{width:28px;height:28px}
+
+/* 录制胶囊（OHOS 用系统胶囊，这里做视觉示意） */
+.capsule{
+  position:absolute;top:46px;left:50%;transform:translate(-50%,-16px);
+  display:flex;align-items:center;gap:8px;padding:7px 8px 7px 14px;border-radius:22px;
+  background:rgba(20,20,22,.86);backdrop-filter:blur(12px);color:#fff;font-size:13px;
+  box-shadow:0 8px 22px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:.25s ease
+}
+.capsule.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.capsule .rdot{width:8px;height:8px;border-radius:50%;background:#FF5436;animation:pulse 1.2s infinite}
+.capsule .time{font-variant-numeric:tabular-nums;font-weight:600;min-width:46px}
+.capsule button{
+  width:26px;height:26px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;
+  display:grid;place-items:center;cursor:pointer
+}
+.capsule button svg{width:12px;height:12px}
+
+/* 系统手势条 */
+.homebar{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:var(--text);opacity:.28}
+
+/* ---------- 底部选择弹层 ---------- */
+.mask{
+  position:absolute;inset:0;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:.22s;z-index:8
+}
+.mask.on{opacity:1;pointer-events:auto}
+.sheet{
+  position:absolute;left:0;right:0;bottom:0;z-index:9;background:var(--card);
+  border-radius:22px 22px 0 0;transform:translateY(102%);transition:transform .28s cubic-bezier(.2,.9,.25,1);
+  max-height:72%;display:flex;flex-direction:column
+}
+.sheet.on{transform:translateY(0)}
+.sheet-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 18px 8px;font-size:13px;color:var(--text-2)
+}
+.sheet-head b{font-size:16px;color:var(--text);font-weight:600}
+.sheet-head button{border:0;background:transparent;color:var(--brand);font-size:14.5px;cursor:pointer;padding:4px}
+.sheet-list{overflow-y:auto;padding-bottom:24px}
+.opt{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:15px 18px;font-size:15.5px;cursor:pointer;position:relative
+}
+.opt:active{background:var(--card-press)}
+.opt.sel{color:var(--brand)}
+.opt .ok{width:18px;height:18px;color:var(--brand)}
+.opt .ok svg{width:18px;height:18px;display:block}
+
+/* 日志弹层 */
+.log-list{padding:4px 18px 24px;font-family:"SF Mono",Consolas,monospace;font-size:11.5px;line-height:1.85;color:var(--text-2);white-space:pre-wrap}
+
+/* ---------- 二级页面（提示页） ---------- */
+.page{
+  position:absolute;left:0;right:0;top:38px;bottom:0;z-index:6;
+  background:var(--bg);display:flex;flex-direction:column;
+  transform:translateX(100%);transition:transform .28s cubic-bezier(.2,.9,.25,1)
+}
+.page.on{transform:translateX(0)}
+.page-body{flex:1;overflow-y:auto}
+
+/* ---------- 提示 ---------- */
+.toast{
+  position:absolute;left:50%;bottom:120px;transform:translate(-50%,8px);z-index:20;
+  background:rgba(20,20,22,.86);color:#fff;font-size:13px;padding:9px 16px;border-radius:18px;
+  opacity:0;pointer-events:none;transition:.24s;white-space:nowrap
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 小屏 ---------- */
+@media (max-width:1020px){
+  body{padding:0;gap:0}
+  .stage-side{display:none}
+  .phone{width:100%;height:100%;border:0;border-radius:0;box-shadow:none}
+}
+</style>
+</head>
+<body>
+
+<aside class="stage-side">
+  <h1>录屏设置页 · 原型</h1>
+  <p>对齐 HarmonyOS 设置页的信息架构：分组卡片 + 图标 + 二级说明 + 行内控件，深浅色完全跟随系统。</p>
+  <div class="removed">
+    <b>已剔除（不适配 OHOS）</b>
+    <ul>
+      <li>音频来源 / 内录选择 —— 由系统录屏授权与采集配置决定，应用不可枚举切换</li>
+      <li>编码器优先级、指定编码器名 —— Android MediaCodec 概念，OHOS 由系统统一调度</li>
+      <li>输出格式选择 —— 写文件模式固定 MP4，无需暴露</li>
+      <li>停止方式（通知栏 / 悬浮窗）—— OHOS 统一使用状态栏录制胶囊</li>
+      <li>录制区域选区、窗口录制 —— 授权由系统弹层决定，应用只能录整屏</li>
+      <li>深色主题、语言 —— 跟随系统</li>
+      <li>电池优化白名单 / 忽略省电 —— Android 专属，改用「后台继续录制」长时任务</li>
+      <li>触摸位置显示 / 触摸点样式 —— 应用无法控制，由系统在「开发者选项」中绘制，仅提供引导页</li>
+      <li>FPS 悬浮窗、水印 —— 需悬浮窗权限或后期处理，一期不做</li>
+    </ul>
+    <span class="tag">右上按钮可切换深浅色预览</span>
+  </div>
+  <button class="theme-btn" id="themeBtn">切换深色预览</button>
+</aside>
+
+<div class="phone" id="phone">
+  <div class="statusbar">
+    <span id="clock">14:15</span>
+    <span class="right">
+      <span class="sig"><i></i><i></i><i></i><i></i></span>
+      <span class="batt"><i></i></span>
+    </span>
+  </div>
+
+  <div class="navbar">
+    <button class="back" aria-label="返回">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <span class="title">录屏设置</span>
+  </div>
+
+  <div class="capsule" id="capsule">
+    <span class="rdot"></span>
+    <span>正在录制</span>
+    <span class="time" id="capTime">00:00</span>
+    <button id="capStop" aria-label="停止">
+      <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>
+    </button>
+  </div>
+
+  <div class="content" id="content"></div>
+
+  <div class="footer">
+    <div class="state" id="stateText"><span class="dot"></span><span>未开始录制</span></div>
+    <div class="path" id="pathText">输出目录：下载 / LiteRecord</div>
+  </div>
+
+  <button class="fab" id="fab" aria-label="开始录制"></button>
+  <div class="homebar"></div>
+
+  <!-- 二级页面：如何显示触摸位置（内容暂空置） -->
+  <div class="page" id="pageTouch">
+    <div class="navbar">
+      <button class="back" id="touchBack" aria-label="返回">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <span class="title">如何显示触摸位置</span>
+    </div>
+    <div class="page-body"></div>
+  </div>
+
+  <div class="mask" id="mask"></div>
+  <div class="sheet" id="sheet">
+    <div class="sheet-head"><b id="sheetTitle">选择</b><button id="sheetClose">取消</button></div>
+    <div class="sheet-list" id="sheetList"></div>
+    <div class="log-list" id="logList" style="display:none"></div>
+  </div>
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+/* ==========================================================================
+   1. 图标（线性 24 视窗，stroke=currentColor，与华为图库风格一致）
+   ========================================================================== */
+const ICONS = {
+  screen:'<rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/>',
+  cursor:'<path d="M6 3l12 8.6-5.1 1.1L10.4 18z"/>',
+  touch:'<path d="M9.2 11.6V6.4a1.7 1.7 0 0 1 3.4 0v5.2"/><path d="M12.6 11.8V9.9a1.6 1.6 0 0 1 3.2 0v1.9"/><path d="M15.8 12.2V11.8a1.6 1.6 0 0 1 3.2 0v4a5 5 0 0 1-5 5h-2a5 5 0 0 1-3.6-1.5l-2.9-2.9a1.7 1.7 0 0 1 2.4-2.4l1.3 1.2"/>',
+  rotate:'<path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4.5V9h-4.5"/>',
+  aspect:'<path d="M4 8.5V6.5A2.5 2.5 0 0 1 6.5 4h2M15.5 4h2A2.5 2.5 0 0 1 20 6.5v2M20 15.5v2a2.5 2.5 0 0 1-2.5 2.5h-2M8.5 20h-2A2.5 2.5 0 0 1 4 17.5v-2"/>',
+  bitrate:'<path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4.2-5"/>',
+  film:'<rect x="4" y="6" width="16" height="12" rx="2.5"/><path d="M9 6v2.6M15 6v2.6M9 15.4V18M15 15.4V18"/>',
+  mic:'<rect x="9" y="3" width="6" height="10" rx="3"/><path d="M6 11.5a6 6 0 0 0 12 0M12 17.5V21"/>',
+  wave:'<path d="M4 10v4M8 7v10M12 4v16M16 7.5v9M20 10.5v3"/>',
+  channel:'<path d="M4 9.5v5h3l4 3.2V6.3L7 9.5z"/><path d="M15 9.4a4 4 0 0 1 0 5.2"/>',
+  chip:'<rect x="7" y="7" width="10" height="10" rx="2.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/>',
+  folder:'<path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h3l2 2h8A2.5 2.5 0 0 1 21 9.5v7A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5z"/>',
+  file:'<path d="M13 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V9z"/><path d="M13 3v6h6"/>',
+  clock:'<circle cx="12" cy="12" r="8.2"/><path d="M12 7.8V12l3 2"/>',
+  list:'<path d="M5 7h14M5 12h14M5 17h8"/>',
+  code:'<path d="M9.5 8L5.5 12l4 4M14.5 8l4 4-4 4"/>',
+  info:'<circle cx="12" cy="12" r="8.2"/><path d="M12 11.2V16M12 8.2v.01"/>',
+  check:'<path d="M4.5 12.5l5 5 10-10.5"/>',
+  chev:'<path d="M9.5 6l6 6-6 6"/>'
+};
+const icon = (n, cls) =>
+  `<svg class="${cls||''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+        stroke-linecap="round" stroke-linejoin="round">${ICONS[n]}</svg>`;
+
+/* ==========================================================================
+   2. 状态与选项
+   ========================================================================== */
+const OPTIONS = {
+  resolution:['跟随屏幕','1920 × 1080','1280 × 720','854 × 480'],
+  sampleRate:['48 000 Hz','44 100 Hz','32 000 Hz','16 000 Hz'],
+  channel:['单声道','立体声'],
+  codec:['H.264 / AAC / MP4','H.265 / AAC / MP4'],
+  saveLocation:['应用沙箱','下载目录（推荐）']
+};
+
+const state = {
+  showCursor:true,
+  autoRotation:true,
+  resolution:0,
+  videoBitrate:10,      // Mbps
+  frameRate:30,
+  micEnabled:true,
+  sampleRate:0,
+  channel:1,
+  audioBitrate:96,      // kbps
+  codec:0,
+  saveLocation:1,
+  keepBackground:true,
+  recording:false
+};
+
+/* 行定义：图标 → 语义色（华为设置页配色），按状态解析出右侧文案 */
+const GROUPS = [
+  {
+    title:'录制',
+    rows:[
+      {type:'info', icon:'screen', tint:'#0A59F7', title:'录制范围', sub:'整屏 · 由系统录屏授权确认'},
+      {type:'toggle', key:'showCursor', icon:'cursor', tint:'#8E4EC6', title:'显示鼠标指针', sub:'录制画面中显示鼠标指针位置'},
+      {type:'link', action:'touch', icon:'touch', tint:'#FA9000', title:'如何显示触摸位置', sub:'触摸点由系统绘制，需在开发者选项中开启'},
+      {type:'toggle', key:'autoRotation', icon:'rotate', tint:'#12A8A8', title:'跟随屏幕旋转', sub:'横竖屏切换时同步改变画面方向'}
+    ]
+  },
+  {
+    title:'视频',
+    rows:[
+      {type:'select', key:'resolution', opt:'resolution', icon:'aspect', tint:'#0A59F7',
+       title:'分辨率', subOf:'当前：%s'},
+      {type:'slider', key:'videoBitrate', min:1, max:25, step:1, unit:'Mbps', icon:'bitrate', tint:'#ED6F21',
+       title:'视频码率', sub:'越高越清晰，文件也越大（上限 25 Mbps）'},
+      {type:'slider', key:'frameRate', min:15, max:60, step:1, unit:'FPS', icon:'film', tint:'#64BB5C',
+       title:'帧率', sub:'动态画面建议 30 FPS 以上'}
+    ],
+    note:'帧率上限受系统能力限制（最高 60 fps），实际帧率可能低于设置值。'
+  },
+  {
+    title:'音频',
+    rows:[
+      {type:'toggle', key:'micEnabled', icon:'mic', tint:'#E84026', title:'录制麦克风',
+       sub:'关闭后仅录制画面声音'},
+      {type:'select', key:'sampleRate', opt:'sampleRate', icon:'wave', tint:'#0A59F7',
+       title:'采样率', dep:'micEnabled'},
+      {type:'select', key:'channel', opt:'channel', icon:'channel', tint:'#8E4EC6',
+       title:'声道', dep:'micEnabled'},
+      {type:'slider', key:'audioBitrate', min:16, max:320, step:8, unit:'kbps', icon:'bitrate', tint:'#12A8A8',
+       title:'音频码率', dep:'micEnabled'}
+    ],
+    note:'开启麦克风录制时会申请「麦克风」权限，拒绝后仍可继续录屏。'
+  },
+  {
+    title:'输出',
+    rows:[
+      {type:'select', key:'codec', opt:'codec', icon:'chip', tint:'#0A59F7', title:'视频编码'},
+      {type:'select', key:'saveLocation', opt:'saveLocation', icon:'folder', tint:'#64BB5C', title:'保存位置'},
+      {type:'info', icon:'file', tint:'#FA9000', title:'文件名',
+       sub:'ScreenRecord_20261016_141551.mp4', mono:true},
+      {type:'toggle', key:'keepBackground', icon:'clock', tint:'#8E4EC6', title:'后台继续录制',
+       sub:'离开应用后继续录制（需长时任务）'}
+    ]
+  },
+  {
+    title:'其他',
+    rows:[
+      {type:'link', action:'log', icon:'list', tint:'#12A8A8', title:'录制日志', sub:'查看最近 30 条运行记录'},
+      {type:'link', action:'source', icon:'code', tint:'#0A59F7', title:'获取源代码'},
+      {type:'info', icon:'info', tint:'#99A0A8', title:'关于 LiteRecord', sub:'版本 1.0.0 · 数据仅保存在本机'}
+    ]
+  }
+];
+
+/* ==========================================================================
+   3. 渲染
+   ========================================================================== */
+const $ = id => document.getElementById(id);
+
+function rowLeft(row){
+  const subCls = ['s', row.mono ? 'mono' : '', row.warn ? 'warn' : ''].filter(Boolean).join(' ');
+  const sub = row.sub ? `<div class="${subCls}">${row.sub}</div>` : '';
+  return `<div class="icon" style="--tint:${row.tint}">${icon(row.icon)}</div>
+          <div class="text"><div class="t">${row.title}</div>${sub}</div>`;
+}
+
+function control(row){
+  switch(row.type){
+    case 'toggle':{
+      const on = state[row.key];
+      return `<label class="switch"><input type="checkbox" data-toggle="${row.key}" ${on?'checked':''}><span class="trackx"></span></label>`;
+    }
+    case 'select':
+      return `<span class="value">${OPTIONS[row.opt][state[row.key]]}</span>
+              <span class="chev">${icon('chev')}</span>`;
+    case 'link':
+      return `<span class="chev">${icon('chev')}</span>`;
+    default:
+      return '';
+  }
+}
+
+function renderRow(row){
+  const depOk = !row.dep || state[row.dep];
+  const tap = row.type === 'select' || row.type === 'link';
+  const cls = ['row', tap?'tap':'', depOk?'':'disabled'].filter(Boolean).join(' ');
+  const attrs = tap
+    ? `data-action="${row.type}" data-key="${row.key || row.action || ''}" data-opt="${row.opt || ''}" data-title="${row.title}"`
+    : '';
+
+  if(row.type === 'slider'){
+    const off = depOk ? '' : 'disabled';
+    return `<div class="slider-row ${depOk?'':'disabled'}">
+      <div class="slider-head">${rowLeft(row)}
+        <span class="slider-val" data-val="${row.key}">${state[row.key]} ${row.unit}</span>
+      </div>
+      <div class="slider-body">
+        <span class="spacer"></span>
+        <input class="slider ${off}" type="range" min="${row.min}" max="${row.max}" step="${row.step}"
+               value="${state[row.key]}" data-slider="${row.key}" data-unit="${row.unit}">
+      </div>
+      <div class="slider-body" style="margin-top:-4px">
+        <span class="spacer"></span>
+        <div class="slider-scale" style="flex:1"><span>${row.min}</span><span>${row.max}</span></div>
+      </div>
+    </div>`;
+  }
+
+  if(row.type === 'info'){
+    return `<div class="row">${rowLeft(row)}</div>`;
+  }
+
+  return `<div class="${cls}" ${attrs}>${rowLeft(row)}${control(row)}</div>`;
+}
+
+function render(){
+  let html = '';
+  for(const g of GROUPS){
+    html += `<div class="group-title">${g.title}</div><div class="card">`;
+    html += g.rows.map(renderRow).join('');
+    html += `</div>`;
+    if(g.note) html += `<div class="note">${icon('info')}<span>${g.note}</span></div>`;
+  }
+  $('content').innerHTML = html;
+  $('stateText').className = 'state' + (state.recording ? ' rec' : '');
+  $('stateText').innerHTML = `<span class="dot"></span><span>${state.recording ? '正在录制' : '未开始录制'}</span>`;
+  $('pathText').textContent = state.recording
+    ? '正在写入：ScreenRecord_20261016_141551.mp4'
+    : '输出目录：下载 / LiteRecord';
+  const fab = $('fab');
+  fab.className = 'fab' + (state.recording ? ' rec' : '');
+  fab.innerHTML = state.recording
+    ? '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="7" width="10" height="10" rx="2.5"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="6.5"/></svg>';
+}
+
+/* ==========================================================================
+   4. 交互
+   ========================================================================== */
+$('content').addEventListener('click', e => {
+  const switchInput = e.target.closest('input[data-toggle]');
+  if(switchInput){
+    const key = switchInput.dataset.toggle;
+    state[key] = switchInput.checked;
+    render();
+    return;
+  }
+  const row = e.target.closest('[data-action]');
+  if(!row) return;
+  if(row.dataset.action === 'select') openSheet(row.dataset.key, row.dataset.opt, row.dataset.title);
+  else if(row.dataset.action === 'link') doLink(row.dataset.key);
+});
+
+/* 也需要覆盖 label 点击后 checkbox 的变化（change 更可靠） */
+$('content').addEventListener('change', e => {
+  if(e.target.matches('input[data-toggle]')){
+    state[e.target.dataset.toggle] = e.target.checked;
+    render();
+  }
+});
+
+$('content').addEventListener('input', e => {
+  const s = e.target.closest('input[data-slider]');
+  if(!s) return;
+  const out = document.querySelector(`[data-val="${s.dataset.slider}"]`);
+  if(out) out.textContent = `${s.value} ${s.dataset.unit}`;
+});
+$('content').addEventListener('change', e => {
+  const s = e.target.closest('input[data-slider]');
+  if(!s) return;
+  state[s.dataset.slider] = Number(s.value);
+});
+
+/* 底部选择弹层 */
+let sheetPick = null;
+function openSheet(key, opt, title){
+  sheetPick = key;
+  const list = OPTIONS[opt];
+  $('sheetTitle').textContent = title;
+  $('logList').style.display = 'none';
+  $('sheetList').style.display = 'block';
+  $('sheetList').innerHTML = list.map((v, i) =>
+    `<div class="opt ${state[key]===i?'sel':''}" data-idx="${i}">
+       <span>${v}</span>${state[key]===i?`<span class="ok">${icon('check')}</span>`:''}
+     </div>`).join('');
+  $('mask').classList.add('on');
+  $('sheet').classList.add('on');
+}
+function closeSheet(){
+  $('mask').classList.remove('on');
+  $('sheet').classList.remove('on');
+}
+$('mask').addEventListener('click', closeSheet);
+$('sheetClose').addEventListener('click', closeSheet);
+$('sheetList').addEventListener('click', e => {
+  const o = e.target.closest('.opt');
+  if(!o || !sheetPick) return;
+  state[sheetPick] = Number(o.dataset.idx);
+  closeSheet();
+  render();
+});
+
+const LOGS = [
+  '[14:15:51] 已恢复上次设置',
+  '[14:15:52] 开始录制…',
+  '[14:15:53] 已授权屏幕录制，麦克风已启用',
+  '[14:15:53] 输出：ScreenRecord_20261016_141551.mp4',
+  '[14:15:53] 写入：下载 / LiteRecord',
+  '[14:15:54] 帧率 30 FPS · 码率 10 Mbps · H.264 / AAC / MP4'
+];
+$('touchBack').addEventListener('click', () => $('pageTouch').classList.remove('on'));
+
+function doLink(action){
+  if(action === 'source'){ toast('将跳转浏览器打开源码地址'); return; }
+  if(action === 'touch'){ $('pageTouch').classList.add('on'); return; }
+  if(action === 'log'){
+    sheetPick = null;
+    $('sheetTitle').textContent = '录制日志';
+    $('sheetList').style.display = 'none';
+    $('logList').style.display = 'block';
+    $('logList').textContent = LOGS.join('\n');
+    $('mask').classList.add('on');
+    $('sheet').classList.add('on');
+  }
+}
+
+let toastTimer;
+function toast(text){
+  const t = $('toast');
+  t.textContent = text;
+  t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('on'), 1800);
+}
+
+/* 录制开关 + 计时 */
+let recTimer = null, seconds = 0;
+function tick(){
+  seconds++;
+  const m = String(Math.floor(seconds/60)).padStart(2,'0');
+  const s = String(seconds%60).padStart(2,'0');
+  $('capTime').textContent = `${m}:${s}`;
+}
+function setRecording(on){
+  state.recording = on;
+  $('capsule').classList.toggle('on', on);
+  if(on){ seconds = 0; $('capTime').textContent = '00:00'; recTimer = setInterval(tick, 1000); }
+  else { clearInterval(recTimer); recTimer = null; }
+  render();
+}
+$('fab').addEventListener('click', () => setRecording(!state.recording));
+$('capStop').addEventListener('click', () => setRecording(false));
+
+/* 主题预览 */
+const mq = matchMedia('(prefers-color-scheme: dark)');
+let forced = null;
+function applyTheme(){
+  const dark = forced ? forced === 'dark' : mq.matches;
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  $('themeBtn').textContent = dark ? '切换浅色预览' : '切换深色预览';
+}
+mq.addEventListener('change', applyTheme);
+$('themeBtn').addEventListener('click', () => {
+  const cur = document.documentElement.dataset.theme;
+  forced = cur === 'dark' ? 'light' : 'dark';
+  applyTheme();
+});
+
+/* 状态栏时间 */
+function clock(){
+  const d = new Date();
+  $('clock').textContent = `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+}
+
+applyTheme();
+render();
+clock();
+setInterval(clock, 20000);
+</script>
+</body>
+</html>

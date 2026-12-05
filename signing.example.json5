@@ -1,0 +1,30 @@
+// 复制本文件为 .sign/sign-config.json5 再填写。
+//
+// hvigor 会直接读这个路径，同名签名方案的优先级高于 build-profile.json5。
+// 需要 DevEco Studio 26.0.1 及以上：26.0.0 不认这个文件，会静默构建出 unsigned 包，不报错。
+// .sign/ 已在 .gitignore 里，不会入库。
+//
+// 口令字段必须是密文。获取办法：在 IDE 里
+// File → Project Structure → Signing Configs 勾选 Automatically generate signature，
+// 让它把材料写进 build-profile.json5，再把那段 material 原样复制到这里。
+//
+// name 必须与 build-profile.json5 里 products[].signingConfig 的值一致。
+// 这份文件不可移植：密文由本机材料加密，换机器或重装系统后要重新生成一次。
+
+{
+  "signingConfigs": [
+    {
+      "name": "default",
+      "type": "HarmonyOS",
+      "material": {
+        "certpath": "",
+        "keyAlias": "",
+        "keyPassword": "",
+        "profile": "",
+        "signAlg": "SHA256withECDSA",
+        "storeFile": "",
+        "storePassword": ""
+      }
+    }
+  ]
+}

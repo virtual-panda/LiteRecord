@@ -1,0 +1,524 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "模块描述"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "屏幕录制应用"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "轻录屏"
+    },
+    {
+      "name": "permission_microphone_reason",
+      "value": "用于在录屏时同步录制麦克风声音"
+    },
+    {
+      "name": "permission_keep_background_running_reason",
+      "value": "用于在应用切到后台后继续录制屏幕，避免录制被系统中断"
+    },
+    {
+      "name": "index_title",
+      "value": "屏幕录制"
+    },
+    {
+      "name": "index_section_record",
+      "value": "录制"
+    },
+    {
+      "name": "index_record_scope",
+      "value": "录制范围"
+    },
+    {
+      "name": "index_record_scope_desc",
+      "value": "全屏（后续将支持单应用窗口录制）"
+    },
+    {
+      "name": "index_show_mouse_pointer_desc",
+      "value": "在录制画面中显示鼠标指针位置"
+    },
+    {
+      "name": "index_touch_guide",
+      "value": "如何显示触摸位置"
+    },
+    {
+      "name": "index_touch_guide_desc",
+      "value": "触摸点由系统绘制，需在开发者选项中开启"
+    },
+    {
+      "name": "index_touch_guide_title",
+      "value": "如何显示触摸位置"
+    },
+    {
+      "name": "index_touch_guide_steps",
+      "value": "要显示触摸位置，需先在系统中开启开发者选项：\n1. 进入「设置」→「关于手机」（你的设备名）；\n2. 快速连续点击「软件版本」7 次；\n3. 输入解锁密码并重启；\n4. 重新打开「设置」，在搜索栏输入「显示触摸」；\n5. 打开「显示触摸操作」对应的开关。"
+    },
+    {
+      "name": "index_section_video",
+      "value": "视频"
+    },
+    {
+      "name": "index_section_audio",
+      "value": "音频"
+    },
+    {
+      "name": "index_section_output",
+      "value": "输出"
+    },
+    {
+      "name": "index_section_log",
+      "value": "日志"
+    },
+    {
+      "name": "index_resolution",
+      "value": "分辨率"
+    },
+    {
+      "name": "index_ratio",
+      "value": "长宽比"
+    },
+    {
+      "name": "index_ratio_device",
+      "value": "遵循设备"
+    },
+    {
+      "name": "index_resolution_width",
+      "value": "宽"
+    },
+    {
+      "name": "index_resolution_height",
+      "value": "高"
+    },
+    {
+      "name": "index_resolution_invalid",
+      "value": "宽度 %s 不是整数（按 %s 计算）"
+    },
+    {
+      "name": "index_resolution_suggest",
+      "value": "最近的合法高度"
+    },
+    {
+      "name": "index_resolution_hint",
+      "value": "内置几种常见分辨率，你也可以使用“自定义”设置你需要的分辨率。分辨率与录制方向无关。"
+    },
+    {
+      "name": "index_stretch_fill",
+      "value": "强制铺满画面"
+    },
+    {
+      "name": "index_stretch_fill_desc",
+      "value": "可开启此选项以消除黑边，但视频画面可能严重变形"
+    },
+    {
+      "name": "index_record_orientation",
+      "value": "录制方向"
+    },
+    {
+      "name": "index_orientation_desc",
+      "value": "决定画布怎么摆，与分辨率无关"
+    },
+    {
+      "name": "index_orientation_auto",
+      "value": "跟随屏幕"
+    },
+    {
+      "name": "index_orientation_auto_hint",
+      "value": "跟随开始录制时的屏幕方向"
+    },
+    {
+      "name": "index_orientation_landscape",
+      "value": "横屏"
+    },
+    {
+      "name": "index_orientation_landscape_hint",
+      "value": "强制横屏，推荐用于游戏录制"
+    },
+    {
+      "name": "index_orientation_portrait",
+      "value": "竖屏"
+    },
+    {
+      "name": "index_orientation_portrait_hint",
+      "value": "强制竖屏"
+    },
+    {
+      "name": "index_video_bitrate",
+      "value": "视频码率"
+    },
+    {
+      "name": "index_frame_rate",
+      "value": "帧率"
+    },
+    {
+      "name": "index_show_mouse_pointer",
+      "value": "显示鼠标指针"
+    },
+    {
+      "name": "index_frame_rate_hint",
+      "value": "较高的帧率会消耗更多性能"
+    },
+    {
+      "name": "index_record_microphone",
+      "value": "录制麦克风"
+    },
+    {
+      "name": "index_sample_rate",
+      "value": "采样率"
+    },
+    {
+      "name": "index_channel_count",
+      "value": "声道数"
+    },
+    {
+      "name": "index_channel_mono",
+      "value": "单声道"
+    },
+    {
+      "name": "index_channel_stereo",
+      "value": "立体声"
+    },
+    {
+      "name": "index_audio_bitrate",
+      "value": "音频码率"
+    },
+    {
+      "name": "index_audio_bitrate_kbps",
+      "value": "%s kbps"
+    },
+    {
+      "name": "index_video_codec",
+      "value": "视频编码"
+    },
+    {
+      "name": "index_save_location",
+      "value": "保存位置"
+    },
+    {
+      "name": "index_save_sandbox",
+      "value": "应用沙箱"
+    },
+    {
+      "name": "index_save_download",
+      "value": "系统下载目录"
+    },
+    {
+      "name": "index_save_album",
+      "value": "相册（推荐）"
+    },
+    {
+      "name": "index_background_recording",
+      "value": "后台继续录制"
+    },
+    {
+      "name": "index_log_empty",
+      "value": "暂无日志"
+    },
+    {
+      "name": "index_output_path",
+      "value": "输出：%s"
+    },
+    {
+      "name": "index_btn_start",
+      "value": "开始录制"
+    },
+    {
+      "name": "index_btn_stop",
+      "value": "停止录制"
+    },
+    {
+      "name": "index_btn_busy",
+      "value": "处理中…"
+    },
+    {
+      "name": "index_pick_window",
+      "value": "录制前选择窗口"
+    },
+    {
+      "name": "index_pending_hint",
+      "value": "下次生效"
+    },
+    {
+      "name": "notify_saved_title",
+      "value": "录制完毕"
+    },
+    {
+      "name": "notify_saved_text",
+      "value": "已保存，点击返回应用"
+    },
+    {
+      "name": "index_saved_hint",
+      "value": "已保存"
+    },
+    {
+      "name": "index_state_idle",
+      "value": "未开始"
+    },
+    {
+      "name": "index_state_starting",
+      "value": "正在启动…"
+    },
+    {
+      "name": "index_state_recording",
+      "value": "录制中"
+    },
+    {
+      "name": "index_state_stopping",
+      "value": "正在停止…"
+    },
+    {
+      "name": "index_stop_reason_canceled",
+      "value": "用户取消了录屏授权"
+    },
+    {
+      "name": "index_stop_reason_capsule",
+      "value": "用户通过录屏胶囊停止"
+    },
+    {
+      "name": "index_stop_reason_user_switched",
+      "value": "用户账号切换"
+    },
+    {
+      "name": "index_stop_reason_unknown",
+      "value": "未知原因"
+    },
+    {
+      "name": "index_log_no_context_restore",
+      "value": "未能获取上下文，跳过参数恢复"
+    },
+    {
+      "name": "index_log_settings_restored",
+      "value": "已恢复上次的参数设置"
+    },
+    {
+      "name": "index_log_stop_on_exit_failed",
+      "value": "退出时停止失败：%s"
+    },
+    {
+      "name": "index_log_save_failed",
+      "value": "保存参数失败：%s"
+    },
+    {
+      "name": "index_log_context_unavailable",
+      "value": "无法获取上下文，请稍后重试"
+    },
+    {
+      "name": "index_log_starting",
+      "value": "开始录制…"
+    },
+    {
+      "name": "index_log_recording_path",
+      "value": "录制中：%s"
+    },
+    {
+      "name": "index_log_start_failed",
+      "value": "启动失败：%s"
+    },
+    {
+      "name": "index_log_album_auth_failed",
+      "value": "未获得相册保存授权"
+    },
+    {
+      "name": "index_log_album_create_failed",
+      "value": "创建相册资源失败：%s"
+    },
+    {
+      "name": "index_log_stopping",
+      "value": "停止录制…"
+    },
+    {
+      "name": "index_log_saved",
+      "value": "已保存：%s"
+    },
+    {
+      "name": "index_log_stop_failed",
+      "value": "停止失败：%s"
+    },
+    {
+      "name": "index_log_stopped_externally",
+      "value": "录屏已被外部结束：%s"
+    },
+    {
+      "name": "index_log_error",
+      "value": "错误：%d %s"
+    },
+    {
+      "name": "index_section_others",
+      "value": "其他"
+    },
+    {
+      "name": "index_video_bitrate_desc",
+      "value": "码率越高画面越清晰，文件也越大"
+    },
+    {
+      "name": "index_record_microphone_desc",
+      "value": "关闭后仅录制系统声音"
+    },
+    {
+      "name": "index_background_recording_desc",
+      "value": "离开应用后继续录制（需长时任务）"
+    },
+    {
+      "name": "index_log_entry",
+      "value": "录制日志"
+    },
+    {
+      "name": "index_source_code",
+      "value": "获取源代码"
+    },
+    {
+      "name": "index_about",
+      "value": "关于轻录屏"
+    },
+    {
+      "name": "index_about_desc",
+      "value": "版本 %s"
+    },
+    {
+      "name": "index_note_mic",
+      "value": "开启麦克风录制时会申请「麦克风」权限，拒绝后仍可继续录屏。"
+    },
+    {
+      "name": "index_sheet_done",
+      "value": "完成"
+    },
+    {
+      "name": "index_bitrate_current",
+      "value": "当前码率"
+    },
+    {
+      "name": "index_bitrate_custom",
+      "value": "自定义码率"
+    },
+    {
+      "name": "index_video_bitrate_hint",
+      "value": "勾选后可输入精确到 0.1 Mbps 的码率。"
+    },
+    {
+      "name": "index_audio_bitrate_hint",
+      "value": "也可输入 16–320 kbps 之间的整数。"
+    },
+    {
+      "name": "onboarding_welcome_title",
+      "value": "欢迎使用轻录屏"
+    },
+    {
+      "name": "onboarding_welcome_subtitle",
+      "value": "一款轻量、纯本地的屏幕录制工具，无需账号、无需联网、不上传任何数据。"
+    },
+    {
+      "name": "onboarding_welcome_button",
+      "value": "开始使用"
+    },
+    {
+      "name": "onboarding_feature1_title",
+      "value": "全功能录屏"
+    },
+    {
+      "name": "onboarding_feature1_desc",
+      "value": "录制屏幕画面、系统声音与麦克风声音，保存为本地 MP4 文件。"
+    },
+    {
+      "name": "onboarding_feature2_title",
+      "value": "多参数可调"
+    },
+    {
+      "name": "onboarding_feature2_desc",
+      "value": "分辨率、帧率、音频码率、视频编码等参数均可自由调整。"
+    },
+    {
+      "name": "onboarding_feature3_title",
+      "value": "数据只在本机"
+    },
+    {
+      "name": "onboarding_feature3_desc",
+      "value": "录制内容仅保存在你的设备上，绝不上传。"
+    },
+    {
+      "name": "onboarding_privacy_title",
+      "value": "隐私政策"
+    },
+    {
+      "name": "onboarding_privacy_subtitle",
+      "value": "你的数据，唯你可见。"
+    },
+    {
+      "name": "onboarding_privacy_s1_title",
+      "value": "纯本地运行"
+    },
+    {
+      "name": "onboarding_privacy_s1_content",
+      "value": "你的视频画面、音频数据旨在你的设备上处理。"
+    },
+    {
+      "name": "onboarding_privacy_s2_title",
+      "value": "最小化权限"
+    },
+    {
+      "name": "onboarding_privacy_s2_content",
+      "value": "本应用只申请屏幕录制、麦克风与后台运行权限。"
+    },
+    {
+      "name": "onboarding_privacy_s3_title",
+      "value": "不收集，不上传"
+    },
+    {
+      "name": "onboarding_privacy_s3_content",
+      "value": "你的数据不会被自动收集、上传或者共享给第三方————包括软件错误报告。"
+    },
+    {
+      "name": "onboarding_privacy_s4_title",
+      "value": "更多"
+    },
+    {
+      "name": "onboarding_privacy_s4_content",
+      "value": "查看隐私协议全文"
+    },
+    {
+      "name": "onboarding_privacy_agree_label",
+      "value": "我已阅读并同意《隐私政策》"
+    },
+    {
+      "name": "onboarding_privacy_agree_button",
+      "value": "同意并开始使用"
+    },
+    {
+      "name": "onboarding_privacy_disagree_button",
+      "value": "暂不同意"
+    },
+    {
+      "name": "onboarding_privacy_disagree_dialog_title",
+      "value": "需要同意后才能使用"
+    },
+    {
+      "name": "onboarding_privacy_disagree_dialog_message",
+      "value": "你需要同意《隐私政策》才能使用轻录屏。是否现在退出？"
+    },
+    {
+      "name": "onboarding_privacy_disagree_dialog_cancel",
+      "value": "再想想"
+    },
+    {
+      "name": "onboarding_privacy_disagree_dialog_confirm",
+      "value": "退出"
+    },
+    {
+      "name": "index_resolution_common",
+      "value": "常用分辨率"
+    },
+    {
+      "name": "index_resolution_follow_system",
+      "value": "跟随系统"
+    },
+    {
+      "name": "index_resolution_custom",
+      "value": "自定义"
+    },
+    {
+      "name": "index_ratio_device_full",
+      "value": "遵循设备（%s）"
+    }
+  ]
+}

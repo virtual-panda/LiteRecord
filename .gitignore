@@ -1,0 +1,91 @@
+# ---------------------------------------------------------------- 构建产物
+# 本地构建缓存与产物，任何 clone 都能重新生成，不构成发布物
+/node_modules
+/oh_modules
+**/build
+**/.test
+/dist
+/.hvigor
+.cxx
+**/.preview
+/.appanalyzer
+/.cache
+*.hap
+*.app
+*.dmp
+
+# ---------------------------------------------------------------- IDE 与本机状态
+/.idea
+/.codegenie
+/local.properties
+/.clangd
+/.clang-format
+/.clang-tidy
+
+# ---------------------------------------------------------------- 签名与密钥材料
+# 私钥、密钥库、profile、证书一律不入库。
+# .cer / .p7b 只含公钥，但 p7b 同时携带设备与权限配置，一并按秘密对待。
+*.p12
+*.p7b
+*.cer
+*.jks
+*.keystore
+*.dpapi
+/keystore
+/secrets
+
+# 本地签名材料。DevEco Studio 26.0.1+ 由 hvigor 直接读 .sign/sign-config.json5，
+# 同名签名方案的优先级高于 build-profile.json5。
+# 入库的是 signing.example.json5，照着填一份放到 .sign/ 下即可。
+/.sign
+
+# ---------------------------------------------------------------- 发布流程配置
+# 真实配置含 AGC appId、密钥库绝对路径、DPAPI 口令路径。
+# 入库的是 release-config.example.json，照着填一份本地的即可。
+/tools/release-config.json
+
+# ---------------------------------------------------------------- 内部笔记（暂不入库）
+# AI 协作记忆，含真机序列号、本机路径、密钥布局等，属本机信息。
+/.workbuddy
+**/.workbuddy
+
+# 推广图生成工具链：含大量本机绝对路径，且是内部产能工具，不对外。
+/design/promotion-image-gen
+
+# AGENTS.md 目前含证书主体真实姓名与密钥手册，脱敏重写后再从本规则移除。
+/AGENTS.md
+
+# 文档正在按新思路重写，暂不随仓库发布。
+/docs
+
+# ---------------------------------------------------------------- AI 编码助手 / Agent 工作区
+# 各家 agent 的项目级配置、会话记录与本地缓存，只对本机有意义，任何 clone 都能重新生成。
+# 用 **/ 前缀而非 / 前缀：agent 可能在子模块（entry/、tools/）里也建工作区。
+**/.claude
+**/.cursor
+**/.qoder
+**/.qwenwork
+**/.codex
+**/.gemini
+**/.aider
+**/.continue
+**/.windsurf
+**/.trae
+**/.kiro
+**/.augment
+**/.cline
+**/.roo
+**/.cody
+**/.opencode
+**/.goose
+**/.amp
+**/.crush
+**/.zed
+**/.tabnine
+**/.blackbox
+**/.pearai
+**/.devin
+
+# ---------------------------------------------------------------- 工具生成的索引库
+# wecode / codegenie 产出的 C++ 符号索引（SQLite），可随时重建，不入库。
+/wecode-cpp.db

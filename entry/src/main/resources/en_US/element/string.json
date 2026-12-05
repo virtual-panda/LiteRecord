@@ -1,0 +1,524 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "module description"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "Screen recording app"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "LiteRecord"
+    },
+    {
+      "name": "permission_microphone_reason",
+      "value": "Used to record microphone audio while recording the screen"
+    },
+    {
+      "name": "permission_keep_background_running_reason",
+      "value": "Used to keep screen recording running in the background without interruption"
+    },
+    {
+      "name": "index_title",
+      "value": "Screen Recording"
+    },
+    {
+      "name": "index_section_record",
+      "value": "Recording"
+    },
+    {
+      "name": "index_record_scope",
+      "value": "Recording area"
+    },
+    {
+      "name": "index_record_scope_desc",
+      "value": "Full screen · confirmed by the system capture dialog"
+    },
+    {
+      "name": "index_show_mouse_pointer_desc",
+      "value": "Show the mouse pointer in the recorded video"
+    },
+    {
+      "name": "index_touch_guide",
+      "value": "How to show touch positions"
+    },
+    {
+      "name": "index_touch_guide_desc",
+      "value": "Touch points are drawn by the system; turn them on in Developer options"
+    },
+    {
+      "name": "index_touch_guide_title",
+      "value": "How to show touch positions"
+    },
+    {
+      "name": "index_touch_guide_steps",
+      "value": "To show touch positions, first enable Developer options in the system:\n1. Open Settings → About phone (your device name);\n2. Quickly tap \"Software version\" 7 times;\n3. Enter your unlock password and restart;\n4. Reopen Settings and search for \"Show touches\";\n5. Turn on the \"Show touches\" toggle."
+    },
+    {
+      "name": "index_section_video",
+      "value": "Video"
+    },
+    {
+      "name": "index_section_audio",
+      "value": "Audio"
+    },
+    {
+      "name": "index_section_output",
+      "value": "Output"
+    },
+    {
+      "name": "index_section_log",
+      "value": "Log"
+    },
+    {
+      "name": "index_resolution",
+      "value": "Resolution"
+    },
+    {
+      "name": "index_ratio",
+      "value": "Aspect ratio"
+    },
+    {
+      "name": "index_ratio_device",
+      "value": "Follow device"
+    },
+    {
+      "name": "index_resolution_width",
+      "value": "Width"
+    },
+    {
+      "name": "index_resolution_height",
+      "value": "Height"
+    },
+    {
+      "name": "index_resolution_invalid",
+      "value": "Width %s is not a whole number at %s"
+    },
+    {
+      "name": "index_resolution_suggest",
+      "value": "Nearest valid heights"
+    },
+    {
+      "name": "index_resolution_hint",
+      "value": "Presets give a ready-made width and height; pick Custom for exact values. Recording orientation decides how the canvas is laid out, and is independent of resolution."
+    },
+    {
+      "name": "index_stretch_fill",
+      "value": "Stretch to fill"
+    },
+    {
+      "name": "index_stretch_fill_desc",
+      "value": "Stretch the picture to fill the canvas instead of leaving black bars (may distort)"
+    },
+    {
+      "name": "index_record_orientation",
+      "value": "Recording orientation"
+    },
+    {
+      "name": "index_orientation_desc",
+      "value": "Decides canvas layout, independent of resolution"
+    },
+    {
+      "name": "index_orientation_auto",
+      "value": "Follow screen"
+    },
+    {
+      "name": "index_orientation_auto_hint",
+      "value": "Canvas swaps width and height when the screen rotates"
+    },
+    {
+      "name": "index_orientation_landscape",
+      "value": "Landscape"
+    },
+    {
+      "name": "index_orientation_landscape_hint",
+      "value": "Long edge as width; canvas stays landscape"
+    },
+    {
+      "name": "index_orientation_portrait",
+      "value": "Portrait"
+    },
+    {
+      "name": "index_orientation_portrait_hint",
+      "value": "Long edge as height; canvas stays portrait"
+    },
+    {
+      "name": "index_video_bitrate",
+      "value": "Video bitrate"
+    },
+    {
+      "name": "index_frame_rate",
+      "value": "Frame rate"
+    },
+    {
+      "name": "index_show_mouse_pointer",
+      "value": "Show mouse pointer"
+    },
+    {
+      "name": "index_frame_rate_hint",
+      "value": "Note: The frame rate is capped by system capability (up to 60 fps); the actual frame rate may be lower."
+    },
+    {
+      "name": "index_record_microphone",
+      "value": "Record microphone"
+    },
+    {
+      "name": "index_sample_rate",
+      "value": "Sample rate"
+    },
+    {
+      "name": "index_channel_count",
+      "value": "Channels"
+    },
+    {
+      "name": "index_channel_mono",
+      "value": "Mono"
+    },
+    {
+      "name": "index_channel_stereo",
+      "value": "Stereo"
+    },
+    {
+      "name": "index_audio_bitrate",
+      "value": "Audio bitrate"
+    },
+    {
+      "name": "index_audio_bitrate_kbps",
+      "value": "%s kbps"
+    },
+    {
+      "name": "index_video_codec",
+      "value": "Video codec"
+    },
+    {
+      "name": "index_save_location",
+      "value": "Save location"
+    },
+    {
+      "name": "index_save_sandbox",
+      "value": "App sandbox"
+    },
+    {
+      "name": "index_save_download",
+      "value": "Downloads"
+    },
+    {
+      "name": "index_save_album",
+      "value": "Gallery (recommended)"
+    },
+    {
+      "name": "index_background_recording",
+      "value": "Keep recording in background"
+    },
+    {
+      "name": "index_log_empty",
+      "value": "No logs yet"
+    },
+    {
+      "name": "index_output_path",
+      "value": "Output: %s"
+    },
+    {
+      "name": "index_btn_start",
+      "value": "Start Recording"
+    },
+    {
+      "name": "index_btn_stop",
+      "value": "Stop Recording"
+    },
+    {
+      "name": "index_btn_busy",
+      "value": "Processing…"
+    },
+    {
+      "name": "index_pick_window",
+      "value": "Pick a window before recording"
+    },
+    {
+      "name": "index_pending_hint",
+      "value": "Next recording"
+    },
+    {
+      "name": "notify_saved_title",
+      "value": "Recording finished"
+    },
+    {
+      "name": "notify_saved_text",
+      "value": "Saved. Tap to open the app"
+    },
+    {
+      "name": "index_saved_hint",
+      "value": "Saved"
+    },
+    {
+      "name": "index_state_idle",
+      "value": "Not started"
+    },
+    {
+      "name": "index_state_starting",
+      "value": "Starting…"
+    },
+    {
+      "name": "index_state_recording",
+      "value": "Recording"
+    },
+    {
+      "name": "index_state_stopping",
+      "value": "Stopping…"
+    },
+    {
+      "name": "index_stop_reason_canceled",
+      "value": "Screen recording authorization was canceled"
+    },
+    {
+      "name": "index_stop_reason_capsule",
+      "value": "Stopped from the recording capsule"
+    },
+    {
+      "name": "index_stop_reason_user_switched",
+      "value": "User account switched"
+    },
+    {
+      "name": "index_stop_reason_unknown",
+      "value": "Unknown reason"
+    },
+    {
+      "name": "index_log_no_context_restore",
+      "value": "Failed to get context; settings restore skipped"
+    },
+    {
+      "name": "index_log_settings_restored",
+      "value": "Restored previous settings"
+    },
+    {
+      "name": "index_log_stop_on_exit_failed",
+      "value": "Failed to stop on exit: %s"
+    },
+    {
+      "name": "index_log_save_failed",
+      "value": "Failed to save settings: %s"
+    },
+    {
+      "name": "index_log_context_unavailable",
+      "value": "Context unavailable; please try again later"
+    },
+    {
+      "name": "index_log_starting",
+      "value": "Starting recording…"
+    },
+    {
+      "name": "index_log_recording_path",
+      "value": "Recording: %s"
+    },
+    {
+      "name": "index_log_start_failed",
+      "value": "Failed to start: %s"
+    },
+    {
+      "name": "index_log_album_auth_failed",
+      "value": "Gallery save authorization was not granted"
+    },
+    {
+      "name": "index_log_album_create_failed",
+      "value": "Failed to create a gallery item: %s"
+    },
+    {
+      "name": "index_log_stopping",
+      "value": "Stopping recording…"
+    },
+    {
+      "name": "index_log_saved",
+      "value": "Saved: %s"
+    },
+    {
+      "name": "index_log_stop_failed",
+      "value": "Failed to stop: %s"
+    },
+    {
+      "name": "index_log_stopped_externally",
+      "value": "Recording was ended externally: %s"
+    },
+    {
+      "name": "index_log_error",
+      "value": "Error: %d %s"
+    },
+    {
+      "name": "index_section_others",
+      "value": "Others"
+    },
+    {
+      "name": "index_video_bitrate_desc",
+      "value": "Higher bitrate means sharper video and larger files"
+    },
+    {
+      "name": "index_record_microphone_desc",
+      "value": "When off, only the system audio is recorded"
+    },
+    {
+      "name": "index_background_recording_desc",
+      "value": "Keep recording after leaving the app (requires a long-running task)"
+    },
+    {
+      "name": "index_log_entry",
+      "value": "Recording log"
+    },
+    {
+      "name": "index_source_code",
+      "value": "Get source code"
+    },
+    {
+      "name": "index_about",
+      "value": "About LiteRecord"
+    },
+    {
+      "name": "index_about_desc",
+      "value": "Version %s"
+    },
+    {
+      "name": "index_note_mic",
+      "value": "Turning on the microphone asks for the Microphone permission; recording still works if you decline."
+    },
+    {
+      "name": "index_sheet_done",
+      "value": "Done"
+    },
+    {
+      "name": "index_bitrate_current",
+      "value": "Current bitrate"
+    },
+    {
+      "name": "index_bitrate_custom",
+      "value": "Custom bitrate"
+    },
+    {
+      "name": "index_video_bitrate_hint",
+      "value": "Check Custom bitrate to enter a value in 0.1 Mbps steps."
+    },
+    {
+      "name": "index_audio_bitrate_hint",
+      "value": "Or enter a whole number from 16 to 320 kbps."
+    },
+    {
+      "name": "onboarding_welcome_title",
+      "value": "Welcome to LiteRecord"
+    },
+    {
+      "name": "onboarding_welcome_subtitle",
+      "value": "A lightweight, fully local screen recorder. No account, no network, no data upload."
+    },
+    {
+      "name": "onboarding_welcome_button",
+      "value": "Get Started"
+    },
+    {
+      "name": "onboarding_feature1_title",
+      "value": "Screen & microphone"
+    },
+    {
+      "name": "onboarding_feature1_desc",
+      "value": "Record the screen and microphone together, saved as a local MP4."
+    },
+    {
+      "name": "onboarding_feature2_title",
+      "value": "Keep recording in background"
+    },
+    {
+      "name": "onboarding_feature2_desc",
+      "value": "Recording continues even after you leave the app."
+    },
+    {
+      "name": "onboarding_feature3_title",
+      "value": "Data stays on device"
+    },
+    {
+      "name": "onboarding_feature3_desc",
+      "value": "Recordings are stored only on your device and never uploaded."
+    },
+    {
+      "name": "onboarding_privacy_title",
+      "value": "Privacy Policy"
+    },
+    {
+      "name": "onboarding_privacy_subtitle",
+      "value": "Your data, visible only to you."
+    },
+    {
+      "name": "onboarding_privacy_s1_title",
+      "value": "Runs fully on device"
+    },
+    {
+      "name": "onboarding_privacy_s1_content",
+      "value": "Your screen video and audio data are meant to be processed on your device."
+    },
+    {
+      "name": "onboarding_privacy_s2_title",
+      "value": "Minimal permissions"
+    },
+    {
+      "name": "onboarding_privacy_s2_content",
+      "value": "This app requests only screen recording, microphone, and background running permissions."
+    },
+    {
+      "name": "onboarding_privacy_s3_title",
+      "value": "No collection, no upload"
+    },
+    {
+      "name": "onboarding_privacy_s3_content",
+      "value": "Your data will not be automatically collected, uploaded, or shared with any third party — including software error reports."
+    },
+    {
+      "name": "onboarding_privacy_s4_title",
+      "value": "More"
+    },
+    {
+      "name": "onboarding_privacy_s4_content",
+      "value": "View the full privacy policy"
+    },
+    {
+      "name": "onboarding_privacy_agree_label",
+      "value": "I have read and agree to the Privacy Policy"
+    },
+    {
+      "name": "onboarding_privacy_agree_button",
+      "value": "Agree and Continue"
+    },
+    {
+      "name": "onboarding_privacy_disagree_button",
+      "value": "Not Now"
+    },
+    {
+      "name": "onboarding_privacy_disagree_dialog_title",
+      "value": "Agreement required"
+    },
+    {
+      "name": "onboarding_privacy_disagree_dialog_message",
+      "value": "You need to agree to the Privacy Policy to use LiteRecord. Do you want to exit now?"
+    },
+    {
+      "name": "onboarding_privacy_disagree_dialog_cancel",
+      "value": "Stay"
+    },
+    {
+      "name": "onboarding_privacy_disagree_dialog_confirm",
+      "value": "Exit"
+    },
+    {
+      "name": "index_resolution_common",
+      "value": "Common resolutions"
+    },
+    {
+      "name": "index_resolution_follow_system",
+      "value": "Follow system"
+    },
+    {
+      "name": "index_resolution_custom",
+      "value": "Custom"
+    },
+    {
+      "name": "index_ratio_device_full",
+      "value": "Follow device (%s)"
+    }
+  ]
+}
