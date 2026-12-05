@@ -249,6 +249,14 @@
       "value": "已保存，点击返回应用"
     },
     {
+      "name": "notify_permission_bar_text",
+      "value": "开启通知权限，在录制完成后一键打开视频"
+    },
+    {
+      "name": "notify_permission_bar_close",
+      "value": "关闭提示"
+    },
+    {
       "name": "index_saved_hint",
       "value": "已保存"
     },

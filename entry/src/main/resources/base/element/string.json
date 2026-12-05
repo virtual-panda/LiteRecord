@@ -249,6 +249,14 @@
       "value": "Saved. Tap to open the app"
     },
     {
+      "name": "notify_permission_bar_text",
+      "value": "Turn on notifications to open the video right after recording"
+    },
+    {
+      "name": "notify_permission_bar_close",
+      "value": "Dismiss"
+    },
+    {
       "name": "index_saved_hint",
       "value": "Saved"
     },

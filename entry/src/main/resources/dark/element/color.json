@@ -37,6 +37,10 @@
       "value": "#142A18"
     },
     {
+      "name": "notify_bar_bg",
+      "value": "#33290A"
+    },
+    {
       "name": "pending_hint",
       "value": "#FFB340"
     }

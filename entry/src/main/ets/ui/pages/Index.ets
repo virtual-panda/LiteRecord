@@ -15,6 +15,7 @@ import { RecorderNotifier } from '../../common/RecorderNotifier';
 import { SettingsViewModel } from '../viewmodel/SettingsViewModel';
 import { OptionSheet } from '../components/OptionSheet';
 import { QuickCard } from '../components/QuickCard';
+import { NotifyPermissionBar } from '../components/NotifyPermissionBar';
 import { RecordHeader } from '../components/RecordHeader';
 import { RecordFab } from '../views/RecordFab';
 import { PANEL_RADIUS, QUICK_CARD_GAP, SECTION_MARGIN } from '../components/LayoutConstants';
@@ -351,6 +352,9 @@ struct Index {
               .height(this.headerHeight)
 
             Column() {
+              // 未授权通知时的提示条：横跨一整行，自己管出现与消失
+              NotifyPermissionBar()
+
               Flex({ wrap: FlexWrap.Wrap, justifyContent: FlexAlign.SpaceBetween, alignItems: ItemAlign.Start }) {
                 this.buildVideoCards()
                 this.buildAudioCards()

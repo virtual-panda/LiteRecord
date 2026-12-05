@@ -36,6 +36,13 @@ export const ICON_BOX_BG_OPACITY: number = 0.14;
 export const QUICK_CARD_HEIGHT: number = 100;
 /** 大卡片之间的横纵间距（vp） */
 export const QUICK_CARD_GAP: number = 10;
+/**
+ * 通知授权提示条的高度（vp）：卡片高的三分之一取整。
+ *
+ * 提示条横跨一整行（两张卡片的宽度），纵向只占三分之一张卡片——
+ * 它是一条提示，不该占掉卡片流里的一格。
+ */
+export const NOTIFY_BAR_HEIGHT: number = Math.round(QUICK_CARD_HEIGHT / 3);
 /** 大卡片内边距（vp） */
 export const QUICK_CARD_PADDING: number = 14;
 /** 卡片流面板（盖住头部用的那块底板）顶部圆角 */
